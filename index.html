@@ -132,6 +132,11 @@ select option{color:#111}
  background:rgba(0,0,0,.55);text-align:center;padding:20px}
 #msg .box{border-radius:24px;padding:30px 34px;max-width:480px;line-height:2}
 #msg .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#msg .row button,#msg .row a{border-radius:99px;padding:11px 18px;font-weight:800;font-size:15px;text-decoration:none}
+#btnOpenGem{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#161006;border:none}
+#embedHelp{position:fixed;left:14px;bottom:86px;z-index:37;display:none;gap:7px}
+#embedHelp button,#embedHelp a{border-radius:99px;padding:9px 15px;font-weight:800;font-size:13.5px;text-decoration:none;background:var(--glass2);backdrop-filter:blur(16px);border:1px solid var(--line);color:var(--text)}
+#embedHelp a{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#161006;border:none}
 /* ---------- numpad ---------- */
 #numpad{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
 #numpad.open{display:flex}
@@ -253,8 +258,11 @@ select option{color:#111}
   <button id="btnPadClose" style="width:100%;margin-top:10px;padding:12px;border-radius:14px">بستن</button>
 </div></div>
 
+<div id="embedHelp"><a id="embedHelpOpen" href="#" target="_blank" rel="noopener">▶ باز کردن پخش جم</a><button id="embedHelpGrid">▦ شبکه‌ها</button></div>
 <div id="msg"><div class="box glass"><div id="msgText"></div>
-<div class="row"><button id="btnRetry">تلاش دوباره</button>
+<div class="row"><button id="btnMsgGrid">▦ شبکه‌ها</button>
+<a id="btnOpenGem" href="#" target="_blank" rel="noopener" style="display:none">▶ باز کردن پخش جم</a>
+<button id="btnRetry">تلاش دوباره</button>
 <button id="btnNextSrc">منبع بعدی</button>
 <button id="btnNextChan">کانال بعدی</button></div></div></div>
 
@@ -418,34 +426,47 @@ function showInfo(){
 function stopHls(){if(hls){hls.destroy();hls=null;}}
 video.addEventListener('waiting',()=>{if(started)$('#spinner').style.display='block';});
 video.addEventListener('playing',()=>{$('#spinner').style.display='none';});
+let playToken=0;
+function gemWatchUrl(url){return url.replace('/fa/embed/','/fa/watch/').replace('/en/embed/','/en/watch/');}
+function showMsg(html){
+ $('#msgText').innerHTML=html;
+ const isGem=!!(current&&(current.embed||(current.url||'').includes('fatv.live')));
+ const src=(current&&current.sources&&current.sources[sourceIdx])||{url:current?current.url:''};
+ const open=$('#btnOpenGem');
+ open.style.display=isGem?'':'none';
+ if(isGem)open.href=gemWatchUrl(src.url||current.url);
+ $('#btnNextSrc').style.display=(current&&current.sources&&sourceIdx<current.sources.length-1)?'':'none';
+ $('#msg').style.display='flex';
+}
 function playSource(){
  const src=(current.sources&&current.sources[sourceIdx])||{url:current.url};
- const url=src.url;stopHls();$('#msg').style.display='none';
+ const url=src.url;const token=++playToken;stopHls();$('#msg').style.display='none';$('#embedHelp').style.display='none';clearTimeout(playSource.t);clearTimeout(playSource.helpT);
  const frame=$('#embedFrame');
  if(current.embed||url.includes('fatv.live/fa/embed/')||url.includes('fatv.live/en/embed/')){
-  video.pause();video.removeAttribute('src');video.style.display='none';
+  video.onerror=null;video.pause();video.removeAttribute('src');video.style.display='none';
   frame.style.display='block';$('#spinner').style.display='block';
   let loaded=false;
-  frame.onload=()=>{loaded=true;$('#spinner').style.display='none';};
+  frame.onload=()=>{if(token!==playToken)return;loaded=true;$('#spinner').style.display='none';};
   if(frame.src!==url)frame.src=url; else {loaded=true;$('#spinner').style.display='none';}
-  clearTimeout(playSource.t);
-  playSource.t=setTimeout(()=>{if(!loaded&&current&&current.embed){
+  // دکمه باز کردن پخش جم زود بیاید و تا وقتی روی شبکه جم هستیم بماند؛
+  // لود شدن iframe یعنی پخش‌کننده آمده، ولی ممکن است استریم داخلش نیاید.
+  $('#embedHelpOpen').href=gemWatchUrl(url);
+  playSource.helpT=setTimeout(()=>{if(token===playToken&&current&&current.embed)$('#embedHelp').style.display='flex';},3000);
+  playSource.t=setTimeout(()=>{if(token===playToken&&!loaded&&current&&current.embed){
    $('#spinner').style.display='none';
-   const watch=url.replace('/fa/embed/','/fa/watch/').replace('/en/embed/','/en/watch/');
-   $('#msgText').innerHTML='پخش جم داخل سایت نیامد.<br><a href="'+watch+'" target="_blank" rel="noopener" style="color:#ffd166;font-weight:800">▶ باز کردن پخش جم</a>';
-   $('#msg').style.display='flex';
-  }},12000);
+   showMsg('پخش جم داخل سایت هنوز نیامده.<br>می‌توانی صبر کنی، یا پخش جم را مستقیم باز کنی.');
+  }},25000);
   $('#qualitySel').innerHTML='<option value="-1">کیفیت: خودکار</option>';
   return;
  }
- frame.style.display='none';frame.removeAttribute('src');video.style.display='';
+ frame.onload=null;frame.style.display='none';frame.removeAttribute('src');video.onerror=null;video.style.display='';
  $('#spinner').style.display='block';
  $('#qualitySel').innerHTML='<option value="-1">کیفیت: خودکار</option>';
  const fail=()=>{
+  if(token!==playToken||!current||current.embed)return;
   $('#spinner').style.display='none';
   if(current.sources&&sourceIdx<current.sources.length-1){sourceIdx++;showInfo();playSource();}
-  else{$('#msgText').innerHTML='این شبکه الان پخش نمی‌شود.<br>ممکن است لینکش خراب، فیلتر یا محدود به کشور دیگری باشد.';
-   $('#msg').style.display='flex';}
+  else showMsg('این شبکه الان پخش نمی‌شود.<br>ممکن است لینکش خراب، فیلتر یا محدود به کشور دیگری باشد.');
  };
  if(video.canPlayType('application/vnd.apple.mpegurl')){
   video.src=url;video.play().catch(()=>{});video.onerror=fail;
@@ -486,6 +507,8 @@ $('#btnPrevCh').onclick=()=>stepChannel(-1);
 $('#btnNextCh').onclick=()=>stepChannel(1);
 $('#btnRecall').onclick=()=>{if(prevChannel)play(prevChannel,false);};
 $('#btnRetry').onclick=()=>playSource();
+$('#btnMsgGrid').onclick=()=>{$('#msg').style.display='none';openGrid(true);};
+$('#embedHelpGrid').onclick=()=>openGrid(true);
 $('#btnNextSrc').onclick=()=>{if(current.sources&&sourceIdx<current.sources.length-1){sourceIdx++;showInfo();playSource();}};
 $('#btnNextChan').onclick=()=>{$('#msg').style.display='none';stepChannel(1);};
 $('#sourceSel').onchange=e=>{sourceIdx=+e.target.value;showInfo();playSource();};
@@ -543,7 +566,8 @@ document.querySelectorAll('#numpad [data-k]').forEach(b=>b.onclick=()=>{
  else if(k==='go'){padGo();return;}
  else padBuf=(padBuf+k).slice(-3);
  padShow();
- if(padBuf)padT=setTimeout(padGo,1600);
+ if(padBuf.length===3)padGo();
+ else if(padBuf)padT=setTimeout(padGo,1600);
 });
 document.addEventListener('keydown',e=>{
  if(e.target.tagName==='INPUT'&&e.target.id==='search')return;
