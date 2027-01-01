@@ -183,6 +183,15 @@ select option{color:#111}
  #vol{width:62px}
  #numOverlay{font-size:48px;top:76px;left:18px}
 }
+
+body.embed-playing #edge{display:none!important}
+body.embed-playing #controls{display:none!important}
+body.embed-playing #vignette,body.embed-playing #infobar{display:none!important}
+@media (max-height:500px){
+ #embedHelp{top:8px;bottom:auto;left:8px;flex-wrap:nowrap;overflow-x:auto;max-width:calc(100vw - 16px);padding-bottom:2px}
+ #embedHelp button,#embedHelp a{padding:7px 10px;font-size:12.5px;min-height:38px;white-space:nowrap;flex:none}
+ #topbar{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -453,11 +462,11 @@ function playSource(){
   // دکمه باز کردن پخش جم زود بیاید و تا وقتی روی شبکه جم هستیم بماند؛
   // لود شدن iframe یعنی پخش‌کننده آمده، ولی ممکن است استریم داخلش نیاید.
   $('#embedHelpOpen').href=gemWatchUrl(url);
-  $('#embedHelp').style.display='flex';
+  document.body.classList.add('embed-playing');$('#embedHelp').style.display='flex';
   $('#qualitySel').innerHTML='<option value="-1">کیفیت: خودکار</option>';
   return;
  }
- frame.onload=null;frame.style.display='none';frame.removeAttribute('src');video.onerror=null;video.style.display='';
+ document.body.classList.remove('embed-playing');frame.onload=null;frame.style.display='none';frame.removeAttribute('src');video.onerror=null;video.style.display='';
  $('#spinner').style.display='block';
  $('#qualitySel').innerHTML='<option value="-1">کیفیت: خودکار</option>';
  const fail=()=>{
