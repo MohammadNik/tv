@@ -192,6 +192,24 @@ body.embed-playing #vignette,body.embed-playing #infobar{display:none!important}
  #embedHelp button,#embedHelp a{padding:7px 10px;font-size:12.5px;min-height:38px;white-space:nowrap;flex:none}
  #topbar{display:none!important}
 }
+/* ---------- internal zoom (no browser fullscreen needed) ---------- */
+#btnZoomExit{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:96;display:none;
+ border-radius:99px;padding:10px 16px;font-weight:800;font-size:14px;min-height:44px;
+ background:rgba(10,12,20,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+body.zoomed #btnZoomExit{display:block}
+body.zoomed #stage{position:fixed;inset:0;width:100dvw;height:100dvh;z-index:90;background:#000;overflow:hidden}
+body.zoomed video{width:100dvw;height:100dvh;object-fit:contain}
+body.zoomed #embedFrame{position:absolute;inset:0;width:100dvw;height:100dvh}
+/* namakade watch page has its own header above the player; crop into the player */
+body.zoomed.embed-namakade #embedFrame{transform:scale(1.5);transform-origin:50% 57%}
+@media (orientation:portrait){
+ body.zoomed.embed-namakade #embedFrame{transform:scale(1.3);transform-origin:50% 42%}
+}
+body.zoomed #topbar,body.zoomed #controls,body.zoomed #infobar,body.zoomed #vignette,
+body.zoomed #edge,body.zoomed #embedHelp,body.zoomed #start{display:none!important}
+#zoomHint{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));right:50%;transform:translateX(50%);
+ z-index:96;display:none;border-radius:99px;padding:9px 18px;font-weight:800;font-size:14px;white-space:nowrap;
+ background:rgba(10,12,20,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -270,6 +288,8 @@ body.embed-playing #vignette,body.embed-playing #infobar{display:none!important}
 </div></div>
 
 <div id="embedHelp"><button id="embedHelpGrid">▦ شبکه‌ها</button><button id="embedHelpBack">↩ برگشت</button><button id="embedHelpPrev">⏮ قبلی</button><button id="embedHelpNext">بعدی ⏭</button><button id="embedHelpFull" title="تمام‌صفحه">⛶ تمام‌صفحه</button><a id="embedHelpOpen" href="#" target="_blank" rel="noopener">▶ باز کردن پخش جم</a></div>
+<button id="btnZoomExit">✕ خروج از بزرگ‌نمایی</button>
+<div id="zoomHint">📱 گوشی را بچرخان تا تصویر بزرگ‌تر شود</div>
 <div id="msg"><div class="box glass"><div id="msgText"></div>
 <div class="row"><button id="btnMsgGrid">▦ شبکه‌ها</button>
 <a id="btnOpenGem" href="#" target="_blank" rel="noopener" style="display:none">▶ باز کردن پخش جم</a>
@@ -462,11 +482,11 @@ function playSource(){
   // دکمه باز کردن پخش جم زود بیاید و تا وقتی روی شبکه جم هستیم بماند؛
   // لود شدن iframe یعنی پخش‌کننده آمده، ولی ممکن است استریم داخلش نیاید.
   $('#embedHelpOpen').href=gemWatchUrl(url);
-  document.body.classList.add('embed-playing');$('#embedHelp').style.display='flex';
+  document.body.classList.add('embed-playing');document.body.classList.toggle('embed-namakade',url.includes('namakade.com'));$('#embedHelp').style.display='flex';
   $('#qualitySel').innerHTML='<option value="-1">کیفیت: خودکار</option>';
   return;
  }
- document.body.classList.remove('embed-playing');frame.onload=null;frame.style.display='none';frame.removeAttribute('src');video.onerror=null;video.style.display='';
+ document.body.classList.remove('embed-playing','embed-namakade');frame.onload=null;frame.style.display='none';frame.removeAttribute('src');video.onerror=null;video.style.display='';
  $('#spinner').style.display='block';
  $('#qualitySel').innerHTML='<option value="-1">کیفیت: خودکار</option>';
  const fail=()=>{
@@ -525,30 +545,32 @@ $('#sourceSel').onchange=e=>{sourceIdx=+e.target.value;showInfo();playSource();}
 $('#qualitySel').onchange=e=>{if(hls)hls.currentLevel=+e.target.value;};
 $('#btnMute').onclick=()=>{video.muted=!video.muted;$('#btnMute').textContent=video.muted?'🔇':'🔊';};
 $('#vol').oninput=e=>{video.volume=e.target.value/100;video.muted=false;$('#btnMute').textContent='🔊';};
-async function toggleFullscreen(){
- if(document.fullscreenElement||document.webkitFullscreenElement){
-  try{await (document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen());}catch(e){}
-  return;
- }
- const stage=$('#stage');
- const isEmbed=!!(current&&(current.embed||(current.url||'').includes('fatv.live')||(current.url||'').includes('namakade.com')));
- try{
-  if(stage.requestFullscreen)await stage.requestFullscreen({navigationUI:'hide'});
-  else if(stage.webkitRequestFullscreen)stage.webkitRequestFullscreen();
-  else if(!isEmbed&&video.webkitEnterFullscreen)video.webkitEnterFullscreen();
-  else throw new Error('fullscreen unsupported');
- }catch(e){
-  // اگر مرورگر تمام‌صفحه را نداد (مثلاً موبایل)، برای جم صفحه پخش را مستقیم باز کن
-  if(isEmbed){
-   const src=(current.sources&&current.sources[sourceIdx])||{url:current.url};
-   window.open(gemWatchUrl(src.url||current.url),'_blank','noopener');
-  }else if(video.webkitEnterFullscreen){
-   try{video.webkitEnterFullscreen();}catch(_){}
+// بزرگ‌نمایی داخلی: به تمام‌صفحه مرورگر تکیه نمی‌کند، چون مرورگر گوشی ممد
+// (و دکمه داخل پخش‌کننده نامکده) تمام‌صفحه واقعی را نمی‌دهد.
+let zoomed=false;
+function setZoom(on,push=true){
+ zoomed=on;
+ document.body.classList.toggle('zoomed',on);
+ const hint=$('#zoomHint');
+ if(on){
+  if(push){try{history.pushState({tvZoom:true},'');}catch(e){}}
+  if(innerHeight>innerWidth){
+   hint.style.display='block';
+   clearTimeout(setZoom.t);setZoom.t=setTimeout(()=>hint.style.display='none',3500);
+   try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{});}catch(e){}
   }
+ }else{
+  hint.style.display='none';
+  try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock();}catch(e){}
  }
 }
+function toggleFullscreen(){setZoom(!zoomed);}
 $('#btnFull').onclick=toggleFullscreen;
 $('#embedHelpFull').onclick=toggleFullscreen;
+$('#btnZoomExit').onclick=()=>{
+ if(history.state&&history.state.tvZoom)history.back();else setZoom(false,false);
+};
+window.addEventListener('popstate',()=>{if(zoomed)setZoom(false,false);});
 $('#btnPip').onclick=async()=>{try{document.pictureInPictureElement?await document.exitPictureInPicture():await video.requestPictureInPicture();}catch(e){}};
 $('#btnStar').onclick=()=>{
  if(!current)return;
