@@ -452,10 +452,6 @@ function playSource(){
   // لود شدن iframe یعنی پخش‌کننده آمده، ولی ممکن است استریم داخلش نیاید.
   $('#embedHelpOpen').href=gemWatchUrl(url);
   $('#embedHelp').style.display='flex';
-  playSource.t=setTimeout(()=>{if(token===playToken&&!loaded&&current&&current.embed){
-   $('#spinner').style.display='none';
-   showMsg('پخش جم داخل سایت هنوز نیامده.<br>می‌توانی صبر کنی، یا پخش جم را مستقیم باز کنی.');
-  }},25000);
   $('#qualitySel').innerHTML='<option value="-1">کیفیت: خودکار</option>';
   return;
  }
