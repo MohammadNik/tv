@@ -40,14 +40,23 @@ MANUAL=[
  {'id':'beINSPORTSXTRA.us@SD','name':'beIN SPORTS XTRA','name_fa':'بی‌این اسپورت اکسترا','logo':'','group':'Sports','url':'https://bein-xtra-bein.amagi.tv/playlist.m3u8','origin':'foreign','cat':'ورزشی','note':'ممکن است پخش نشود (CORS ندارد)؛ تست نهایی بدون VPN روی گوشی در ایران'},
 ]
 # Permanent exclusions requested by Mamad: never re-add these channels.
-EXCLUDED_BASES={'IRIB1','IRIB2','IRIB3','VarzeshTV','IRINN','Nasim','Tamasha','iFilmPersian','TabarestanTV'}
-EXCLUDED_NAMES={'IRIB 1','IRIB 2','IRIB 3','Varzesh TV','IRINN','Nasim','Tamasha','iFilm Persian','Tabarestan TV'}
+EXCLUDED_BASES={'IRIB1','IRIB2','IRIB3','VarzeshTV','IRINN','Nasim','Tamasha','iFilmPersian','TabarestanTV',
+'AlWilayah','AssiratTV','ErfanHalghehTV','HabibTV','ICnet2','icnet3','KalemehTV','PayvandTV','RasoulallahTv',
+'WiseHumanTv','QuranTV','AlMahdiTV','ICnet1','LabbaykTV','LoveWorldPersia','MarjaeyatTVPersian','NourTV',
+'PayameArameshTV','RaheNejatTV','Sat7Pars','Shabakeh7','TBNNejatTV','VelayatTVNetwork','VelayatTV'}
+EXCLUDED_NAMES={'IRIB 1','IRIB 2','IRIB 3','Varzesh TV','IRINN','Nasim','Tamasha','iFilm Persian','Tabarestan TV',
+'Al Wilayah','Assirat TV','Erfan Halgheh TV','Habib TV','ICnet 2','icnet 3','Kalemeh TV','Payvand TV (Iran)',
+'RasoulallahTv','WiseHumanTv','Quran TV','AlMahdiTV.us','ICnet1.ca','LabbaykTV','LoveWorldPersia.ng',
+'MarjaeyatTVPersian.iq','NourTV.ae','PayameArameshTV.us','RaheNejatTV.us','Sat7Pars.cy','Shabakeh7.us',
+'TBN Nejat TV','VelayatTVNetwork.us','الکوثر'}
 def is_excluded(e):
     base=re.split(r'[.@]',e.get('id',''))[0]
-    return base in EXCLUDED_BASES or clean_name(e.get('name','')) in EXCLUDED_NAMES
+    groups={g.strip() for g in re.split(r'[;,]',e.get('group','') or '')}
+    return (base in EXCLUDED_BASES or clean_name(e.get('name','')) in EXCLUDED_NAMES
+            or 'Religious' in groups or e.get('cat')=='مذهبی')
 FA={'IRIB1':'شبکه یک','IRIB2':'شبکه دو','IRIB3':'شبکه سه','IRIB4':'شبکه چهار','IRINN':'خبر','IRINN2':'خبر ۲',
 'VarzeshTV':'ورزش','Nasim':'نسیم','Tamasha':'تماشا','NamayeshTV':'نمایش','iFilmPersian':'آی‌فیلم فارسی',
-'PooyaTV':'پویا','Omid':'امید','IRIBOmid':'امید','IRIBMostanad':'مستند','OfoghTV':'افق','QuranTV':'قرآن',
+'PooyaTV':'پویا','Omid':'امید','IRIBOmid':'امید','IRIBMostanad':'مستند','OfoghTV':'افق',
 'TehranTV':'تهران','AmouzeshTV':'آموزش','SalamatTV':'سلامت','PressTV':'پرس تی‌وی','IranInternational':'ایران اینترنشنال',
 'BBCPersian':'بی‌بی‌سی فارسی','VoATVPersian':'صدای آمریکا فارسی','PersianaCinema':'پرشیانا سینما',
 'PersianaSeries':'پرشیانا سریال','PersianaFamily':'پرشیانا خانواده','PersianaComedy':'پرشیانا کمدی',
@@ -56,7 +65,7 @@ FA={'IRIB1':'شبکه یک','IRIB2':'شبکه دو','IRIB3':'شبکه سه','IRI
 'TabarestanTV':'طبرستان (مازندران)','GolkhaneTv':'گلخانه','AvaFamily':'آوا خانواده'}
 CATMAP={'News':'خبری','Sports':'ورزشی','Movies':'فیلم و سریال','Series':'فیلم و سریال','Entertainment':'فیلم و سریال',
 'Comedy':'فیلم و سریال','Family':'فیلم و سریال','Classic':'فیلم و سریال','Documentary':'مستند','Education':'مستند',
-'Kids':'کودک','Animation':'کودک','Music':'موسیقی','Religious':'مذهبی','Culture':'فرهنگی','Business':'خبری','General':'عمومی'}
+'Kids':'کودک','Animation':'کودک','Music':'موسیقی','Culture':'فرهنگی','Business':'خبری','General':'عمومی'}
 def fetch(u):
     req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
     return urllib.request.urlopen(req,timeout=60).read().decode('utf-8','ignore')
