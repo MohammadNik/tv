@@ -39,6 +39,35 @@ MANUAL=[
  {'id':'beINSPORTSXTRAenEspanol.us@SD','name':'beIN SPORTS XTRA en Espanol','name_fa':'بی‌این اسپورت اکسترا (اسپانیایی)','logo':'','group':'Sports','url':'https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8','origin':'foreign','cat':'ورزشی','note':'تست نهایی بدون VPN روی گوشی در ایران'},
  {'id':'beINSPORTSXTRA.us@SD','name':'beIN SPORTS XTRA','name_fa':'بی‌این اسپورت اکسترا','logo':'','group':'Sports','url':'https://bein-xtra-bein.amagi.tv/playlist.m3u8','origin':'foreign','cat':'ورزشی','note':'ممکن است پخش نشود (CORS ندارد)؛ تست نهایی بدون VPN روی گوشی در ایران'},
 ]
+
+# GEM channels via fatv.live official embed player (frame-ancestors * on /fa/embed/*).
+# Watch pages block framing (SAMEORIGIN); embed pages are provided for other websites.
+GEM_EMBED=[
+ ('gem-bollywood-143urab','GEM Bollywood','جم بالیوود','فیلم و سریال','https://fatv.live/logo/GemBollywood.jpg'),
+ ('gem-classic-jhelk4','GEM Classic','جم کلاسیک','فیلم و سریال','https://fatv.live/logo/30b552ae63424f498cfc0c08d74cd060-GEMClassic.jpg'),
+ ('gem-comedy-1i1cy4r','GEM Comedy','جم کمدی','فیلم و سریال','https://fatv.live/logo/gemseries.jpg'),
+ ('gem-entertainment-1b21v4q','GEM Entertainment','جم سرگرمی','فیلم و سریال','https://fatv.live/logo/GEMGeneral.jpg'),
+ ('gem-film-1ka06e2','GEM Film','جم فیلم','فیلم و سریال','https://fatv.live/logo/GEMGeneral.jpg'),
+ ('gem-fit-gemhuj','GEM FIT','جم فیت','ورزشی','https://fatv.live/logo/317b9cc64bce48448815f8cd18851923-GEMFit.jpg'),
+ ('gem-food-hvxgi0','GEM Food','جم فود','سایر','https://fatv.live/logo/GEMGeneral.jpg'),
+ ('gem-food-2-1tgincu','GEM Food 2','جم فود ۲','سایر','https://fatv.live/logo/7ce162632f2045899aa39bd58819a636-gem-food.png'),
+ ('gem-junior-ihy6m5','GEM Junior','جم جونیور','کودک','https://fatv.live/logo/GEMJunior.jpg'),
+ ('gem-kids-11zrvqp','GEM Kids','جم کودک','کودک','https://fatv.live/logo/2892768890564bbc89e1b94832722abe-GEMKids.jpg'),
+ ('gem-life-ijfl3y','GEM Life','جم لایف','سایر','https://fatv.live/logo/def1b08e166d4accad91dd77f17a7347-GEMLife.jpeg'),
+ ('gem-nature-2udo9z','GEM Nature','جم طبیعت','مستند','https://fatv.live/logo/GEMGeneral.jpg'),
+ ('gem-pixel-187ayp0','GEM Pixel','جم پیکسل','سایر','https://fatv.live/logo/2df4014453074538ad47ce4e75daf4ed-GEMPixel.jpg'),
+ ('gem-sports-2-193avx9','GEM Sports 2','جم اسپورت ۲','ورزشی','https://fatv.live/logo/74af625b71e64597a53edef65c81c15f-GEMST.jpg'),
+]
+def gem_embed_channels():
+    out=[]
+    for slug,name,fa,cat,logo in GEM_EMBED:
+        url=f'https://fatv.live/fa/embed/{slug}'
+        out.append({'id':f'fatv-{slug}','name':name,'name_fa':fa,'logo':logo,'url':url,
+          'origin':'iranian','cat':cat,'group':'GEM Group','quality':'','playable':True,
+          'note':'پخش از fatv.live داخل همین سایت','embed':True,
+          'sources':[{'url':url,'label':'پخش جم','ok':True}]})
+    return out
+
 # Permanent exclusions requested by Mamad: never re-add these channels.
 EXCLUDED_BASES={'IRIB1','IRIB2','IRIB3','VarzeshTV','IRINN','Nasim','Tamasha','iFilmPersian','TabarestanTV',
 'AlWilayah','AssiratTV','ErfanHalghehTV','HabibTV','ICnet2','icnet3','KalemehTV','PayvandTV','RasoulallahTv',
@@ -202,8 +231,12 @@ def main():
     chans=kept
     prio={'PersianaSports':1}
     chans.sort(key=lambda c:(0 if c['origin']=='iranian' else 1,prio.get(re.split(r'[.@]',c['id'])[0],50),(c['name_fa'] or c['name']).lower()))
+    # GEM embed channels are not HLS streams; add after stream testing so they are kept.
+    chans=[c for c in chans if not c.get('embed')]
+    _gi=next((i for i,c in enumerate(chans) if c['name'].startswith('GanjeHozour')),20)
+    chans=chans[:_gi+1]+gem_embed_channels()+chans[_gi+1:]
     for i,c in enumerate(chans,1): c['num']=i
-    out={'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':[SRC_IR,SRC_ALL,SRC_NEXA,SRC_EPG],'epg':'https://raw.githubusercontent.com/Samhouston010/persiana-tv-epg/main/final.xml.gz','channels':chans}
+    out={'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':[SRC_IR,SRC_ALL,SRC_NEXA,SRC_EPG,'https://fatv.live (GEM embed)'],'epg':'https://raw.githubusercontent.com/Samhouston010/persiana-tv-epg/main/final.xml.gz','channels':chans}
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'channels.json'),'w',encoding='utf-8') as f:
         json.dump(out,f,ensure_ascii=False,indent=1)
     # embed the same data into index.html so the single file works alone
