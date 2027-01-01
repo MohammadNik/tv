@@ -58,15 +58,20 @@ GEM_EMBED=[
  ('gem-pixel-187ayp0','GEM Pixel','جم پیکسل','سایر','https://fatv.live/logo/2df4014453074538ad47ce4e75daf4ed-GEMPixel.jpg'),
  ('gem-sports-2-193avx9','GEM Sports 2','جم اسپورت ۲','ورزشی','https://fatv.live/logo/74af625b71e64597a53edef65c81c15f-GEMST.jpg'),
 ]
-# GEM channels fatv does not carry; external watch pages opened inside the site
-# (iframe) with an "open playback" button as fallback if framing is blocked.
+# GEM channels fatv does not carry; namakade.com watch pages opened inside the
+# site (iframe; page sends no X-Frame-Options/CSP frame-ancestors, checked
+# 2027-01-01) with an "open playback" button as fallback. Direct glwiz HLS
+# manifests answer without a session but segments return 401 without the
+# session namakade issues, so direct playback is not used. babaktv/bios-tv
+# pages did not play for Mamad and were replaced by namakade at his request.
 GEM_EXTERNAL=[
- ('babak-gem-tv','GEM TV','جم تی‌وی','فیلم و سریال','https://babaktv.com/gem-tv/'),
- ('babak-gem-series','GEM Series','جم سریز','فیلم و سریال','https://babaktv.com/gem-series/'),
- ('bios-gem-drama','GEM Drama','جم دراما','فیلم و سریال','https://bios-tv.com/watch/GEMDramaPlus.tr'),
- ('babak-gem-rubix','GEM Rubix','جم روبیکس','فیلم و سریال','https://babaktv.com/gem-rubix/'),
- ('babak-gem-river','GEM River','جم ریور','فیلم و سریال','https://babaktv.com/gem-river/'),
- ('babak-gem-onyx','GEM Onyx','جم اونیکس','فیلم و سریال','https://babaktv.com/gem-onyx/'),
+ ('namakade-gem-tv','GEM TV','جم تی‌وی','فیلم و سریال','https://namakade.com/livetvs/GEM%20TV'),
+ ('namakade-gem-series','GEM Series','جم سریز','فیلم و سریال','https://namakade.com/livetvs/Gem%20Series'),
+ ('namakade-gem-drama','GEM Drama','جم دراما','فیلم و سریال','https://namakade.com/livetvs/GEM%20Drama'),
+ ('namakade-gem-rubix','GEM Rubix','جم روبیکس','فیلم و سریال','https://namakade.com/livetvs/GEM%20Rubix'),
+ ('namakade-gem-river','GEM River','جم ریور','فیلم و سریال','https://namakade.com/livetvs/GEM%20River'),
+ ('namakade-gem-onyx','GEM Onyx','جم اونیکس','فیلم و سریال','https://namakade.com/livetvs/GEM%20Onyx'),
+ ('namakade-gem-documentary','GEM Documentary','جم مستند','مستند','https://namakade.com/livetvs/GEM%20Documentary'),
 ]
 def gem_embed_channels():
     out=[]
@@ -252,7 +257,7 @@ def main():
     _gi=next((i for i,c in enumerate(chans) if c['name'].startswith('GanjeHozour')),20)
     chans=chans[:_gi+1]+gem_embed_channels()+chans[_gi+1:]
     for i,c in enumerate(chans,1): c['num']=i
-    out={'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':[SRC_IR,SRC_ALL,SRC_NEXA,SRC_EPG,'https://fatv.live (GEM embed)'],'epg':'https://raw.githubusercontent.com/Samhouston010/persiana-tv-epg/main/final.xml.gz','channels':chans}
+    out={'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':[SRC_IR,SRC_ALL,SRC_NEXA,SRC_EPG,'https://fatv.live (GEM embed)','https://namakade.com (GEM watch pages)'],'epg':'https://raw.githubusercontent.com/Samhouston010/persiana-tv-epg/main/final.xml.gz','channels':chans}
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'channels.json'),'w',encoding='utf-8') as f:
         json.dump(out,f,ensure_ascii=False,indent=1)
     # embed the same data into index.html so the single file works alone
