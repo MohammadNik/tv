@@ -25,6 +25,8 @@ video{width:100%;height:100%;object-fit:contain;background:#000}
  background:linear-gradient(rgba(0,0,0,.45),transparent 18%,transparent 78%,rgba(0,0,0,.55))}
 .ui{transition:opacity .35s,transform .35s}
 .hidden-ui .ui{opacity:0;pointer-events:none}
+.hidden-ui #infobar{opacity:0!important;transform:translateY(16px);pointer-events:none}
+.hidden-ui #edge{pointer-events:none}
 button,select,input{font-family:inherit;color:var(--text);background:rgba(255,255,255,.07);
  border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14.5px;cursor:pointer;
  transition:background .2s,border-color .2s,transform .15s}
@@ -70,18 +72,22 @@ select option{color:#111}
 .cat.active .n{background:rgba(0,0,0,.22);color:#161006}
 #drawer .hint{margin-top:auto;color:var(--muted);font-size:12.5px;line-height:2;padding:0 4px}
 /* ---------- channel grid ---------- */
-#gridWrap{position:fixed;inset:86px 16px 16px;z-index:45;border-radius:26px;padding:18px 20px;
+#gridWrap{position:fixed;inset:0;z-index:45;border-radius:0;padding:18px 20px 14px;height:100dvh;
  transform:translateY(112%);transition:transform .32s cubic-bezier(.2,.8,.25,1);
  display:flex;flex-direction:column;background:var(--glass2);backdrop-filter:blur(22px) saturate(1.4);
  -webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--line);box-shadow:var(--shadow)}
 #gridWrap.open{transform:none}
-#gridHead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#gridHead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:none}
 #gridTitle{margin:0;font-size:21px;font-weight:800}
 #search{flex:1;min-width:150px;cursor:text;padding:10px 14px;border-radius:99px}
 #search:focus{outline:none;border-color:rgba(255,179,0,.8)}
-#subcats{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+#subcats{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;margin:12px 0 4px;padding-bottom:4px;flex:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#subcats::-webkit-scrollbar{display:none}
+#subcats button{flex:none}
 #subcats button{border-radius:99px;padding:6px 14px;font-size:13.5px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:13px;margin-top:12px;flex:1;align-content:start}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:13px;margin-top:12px;flex:1;min-height:0;align-content:start;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:4px 2px 10px;scrollbar-width:thin;scrollbar-color:rgba(255,179,0,.55) transparent}
+#grid::-webkit-scrollbar{width:6px}
+#grid::-webkit-scrollbar-thumb{background:rgba(255,179,0,.55);border-radius:99px}
 .tile{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.09);border-radius:20px;
  padding:16px 10px 12px;text-align:center;cursor:pointer;display:flex;flex-direction:column;
  align-items:center;justify-content:center;gap:9px;transition:transform .18s,border-color .18s,background .18s}
@@ -94,9 +100,13 @@ select option{color:#111}
 .tile .nm{font-weight:700;font-size:15.5px;line-height:1.5}
 .tile .meta{font-size:11.5px;color:var(--muted)}
 .tile .fav{color:var(--accent)}
-#pager{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:14px;flex-wrap:wrap}
+#pager{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:10px;flex:none;flex-wrap:nowrap;background:rgba(10,12,18,.72);border:1px solid var(--line);border-radius:99px;padding:7px 9px;position:relative;z-index:2}
+#pager .nums{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;max-width:min(52vw,560px);scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px}
+#pager .nums::-webkit-scrollbar{display:none}
+#pager .nums button{flex:none;min-width:38px}
+#pgPrev,#pgNext{flex:none;font-weight:800;padding:8px 16px!important}
 #pager button{border-radius:99px;padding:6px 13px}
-#pager span{color:var(--muted);font-size:13px}
+#pager span{color:var(--muted);font-size:13px;flex:none;white-space:nowrap}
 /* ---------- info bar + controls ---------- */
 #infobar{position:fixed;right:16px;left:16px;bottom:96px;z-index:35;border-radius:22px;
  padding:13px 18px;display:flex;gap:16px;align-items:center;transition:opacity .3s,transform .3s}
@@ -130,7 +140,11 @@ select option{color:#111}
  #start .card{padding:34px 24px;border-radius:24px}
  #start .logo{font-size:60px;letter-spacing:7px}
  #btnStart{font-size:16.5px;padding:13px 28px}
- #gridWrap{inset:66px 8px 8px;padding:14px 12px;border-radius:20px}
+ #gridWrap{inset:0;padding:12px 10px 10px;border-radius:0}
+ #pager{gap:5px;padding:6px}
+ #pager .nums{max-width:34vw}
+ #pgPrev,#pgNext{padding:8px 11px!important}
+ #pager span{font-size:12px}
  #grid{grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:9px}
  .tile{padding:11px 6px 9px;border-radius:16px;gap:7px}
  .tile .logoBox,.tile .ph{width:72px;height:50px;border-radius:11px}
@@ -187,6 +201,7 @@ select option{color:#111}
     <h2 id="gridTitle">شبکه‌ها</h2>
     <input id="search" type="search" placeholder="جست‌وجوی شبکه…">
     <select id="countrySel" style="display:none"></select>
+    <button id="btnGridCats">☰ دسته‌بندی</button>
     <button id="btnCountries">🌍 کشورها</button>
     <button id="btnCloseGrid">✕</button>
   </div>
@@ -264,7 +279,7 @@ function applyFilter(){
  if(subCat!=='همه')list=list.filter(c=>c.cat===subCat);
  if(query)list=list.filter(c=>(displayName(c)+' '+c.name+' '+c.num).toLowerCase().includes(query));
  if(mainCat!=='اخیراً دیده‌شده')list.sort((a,b)=>a.num-b.num);
- filtered=list;focusIdx=0;renderGrid();
+ filtered=list;focusIdx=0;renderGrid('top');
  $('#gridTitle').textContent=countryMode?'شبکه‌های کشور':mainCat+' ـ '+FA_NUM(filtered.length)+' شبکه';
  renderCats();
 }
@@ -277,32 +292,61 @@ function fixLogos(scope){
   const d=document.createElement('div');d.className='ph';d.textContent=img.dataset.n.slice(0,2);
   img.closest('.logoBox')?.replaceWith(d);});
 }
-function renderGrid(){
+function scrollGridToPage(){
+ const grid=$('#grid'),tile=grid.querySelector(`[data-i="${page*pageSize()}"]`);
+ if(tile)grid.scrollTo({top:Math.max(0,tile.offsetTop-grid.offsetTop-4),behavior:'smooth'});
+}
+function updatePager(){
+ const pages=Math.max(1,Math.ceil(filtered.length/pageSize()));
+ document.querySelectorAll('[data-pg]').forEach(b=>b.classList.toggle('active',+b.dataset.pg===page));
+ const prev=$('#pgPrev'),next=$('#pgNext'),label=$('#pgLabel');
+ if(prev)prev.disabled=page===0;
+ if(next)next.disabled=page>=pages-1;
+ if(label)label.textContent='صفحه '+FA_NUM(page+1)+' از '+FA_NUM(pages);
+ document.querySelector(`[data-pg="${page}"]`)?.scrollIntoView({block:'nearest',inline:'center'});
+}
+function renderGrid(scrollMode='keep'){
  const PAGE=pageSize(),pages=Math.max(1,Math.ceil(filtered.length/PAGE));
- page=Math.min(page,pages-1);
- const slice=filtered.slice(page*PAGE,(page+1)*PAGE);
- $('#grid').innerHTML=slice.length?slice.map((c,i)=>{
-  const idx=page*PAGE+i;
-  return `<div class="tile ${idx===focusIdx?'focus':''} ${current&&c.url===current.url?'playing':''}" data-i="${idx}" tabindex="0">
+ page=Math.min(Math.max(0,page),pages-1);
+ const grid=$('#grid'),oldTop=grid.scrollTop;
+ const shown=filtered.length>240?filtered.slice(page*PAGE,(page+1)*PAGE):filtered;
+ grid.innerHTML=shown.length?shown.map((c,j)=>{const idx=filtered.length>240?page*PAGE+j:j;return
+  `<div class="tile ${idx===focusIdx?'focus':''} ${current&&c.url===current.url?'playing':''}" data-i="${idx}" tabindex="0">
    ${logoHTML(c)}
    <div class="nm">${favs.has(c.url)?'<span class="fav">★</span> ':''}${esc(displayName(c))}</div>
-   <div class="meta">کانال ${FA_NUM(c.num||'')} • ${esc(c.cat||'')}${c.quality?' • '+esc(c.quality):''}${c.sources&&c.sources.length>1?' • '+FA_NUM(c.sources.length)+' منبع':''}</div></div>`;
- }).join(''):'<p style="color:var(--muted)">شبکه‌ای پیدا نشد.</p>';
- fixLogos($('#grid'));
+   <div class="meta">کانال ${FA_NUM(c.num||'')} • ${esc(c.cat||'')}${c.quality?' • '+esc(c.quality):''}${c.sources&&c.sources.length>1?' • '+FA_NUM(c.sources.length)+' منبع':''}</div></div>`;}
+ ).join(''):'<p style="color:var(--muted)">شبکه‌ای پیدا نشد.</p>';
+ fixLogos(grid);
  document.querySelectorAll('.tile').forEach(t=>{
   t.onclick=()=>{focusIdx=+t.dataset.i;play(filtered[focusIdx]);openGrid(false);};
   t.onmouseenter=()=>{focusIdx=+t.dataset.i;
    document.querySelectorAll('.tile').forEach(x=>x.classList.toggle('focus',+x.dataset.i===focusIdx));};
  });
- let pager=`<button id="pgPrev" ${page===0?'disabled':''}>◀ قبلی</button>`;
+ let pager=`<button id="pgPrev" ${page===0?'disabled':''}>◀ قبلی</button><div class="nums">`;
  for(let p=0;p<pages;p++)pager+=`<button data-pg="${p}" class="${p===page?'active':''}">${FA_NUM(p+1)}</button>`;
- pager+=`<button id="pgNext" ${page>=pages-1?'disabled':''}>بعدی ▶</button><span>صفحه ${FA_NUM(page+1)} از ${FA_NUM(pages)}</span>`;
+ pager+=`</div><button id="pgNext" ${page>=pages-1?'disabled':''}>بعدی ▶</button><span id="pgLabel">صفحه ${FA_NUM(page+1)} از ${FA_NUM(pages)}</span>`;
  $('#pager').innerHTML=pager;
  const prev=$('#pgPrev'),next=$('#pgNext');
- if(prev)prev.onclick=()=>{page--;renderGrid();};
- if(next)next.onclick=()=>{page++;renderGrid();};
- document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{page=+b.dataset.pg;renderGrid();});
+ if(prev)prev.onclick=()=>{page=Math.max(0,page-1);filtered.length>240?renderGrid('top'): (updatePager(),scrollGridToPage());};
+ if(next)next.onclick=()=>{page=Math.min(pages-1,page+1);filtered.length>240?renderGrid('top'): (updatePager(),scrollGridToPage());};
+ document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{page=+b.dataset.pg;filtered.length>240?renderGrid('top'): (updatePager(),scrollGridToPage());});
+ requestAnimationFrame(()=>{
+  if(scrollMode==='top')grid.scrollTop=0;
+  else if(scrollMode==='page')scrollGridToPage();
+  else if(scrollMode==='focus')grid.querySelector(`[data-i="${focusIdx}"]`)?.scrollIntoView({block:'nearest'});
+  else grid.scrollTop=oldTop;
+  updatePager();
+ });
 }
+$('#grid').addEventListener('scroll',()=>{
+ const grid=$('#grid'),tiles=[...grid.querySelectorAll('.tile')];
+ if(!tiles.length)return;
+ const y=grid.scrollTop+grid.offsetTop+8;
+ let idx=0;
+ for(const t of tiles){if(t.offsetTop<=y)idx=+t.dataset.i;else break;}
+ const p=Math.floor(idx/pageSize());
+ if(p!==page){page=p;updatePager();}
+},{passive:true});
 function openGrid(open){$('#gridWrap').classList.toggle('open',open);showUI();}
 function openDrawer(open){
  $('#drawer').classList.toggle('open',open);
@@ -314,6 +358,7 @@ $('#scrim').onclick=()=>openDrawer(false);
 $('#btnCats').onclick=()=>openDrawer(!$('#drawer').classList.contains('open'));
 $('#btnGrid').onclick=()=>openGrid(!$('#gridWrap').classList.contains('open'));
 $('#btnCloseGrid').onclick=()=>openGrid(false);
+$('#btnGridCats').onclick=()=>openDrawer(true);
 $('#btnFav').onclick=()=>{mainCat='علاقه‌مندی‌ها';subCat='همه';page=0;applyFilter();openGrid(true);};
 $('#search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();page=0;applyFilter();});
 function epgNow(c){
@@ -405,16 +450,26 @@ $('#btnStar').onclick=()=>{
  favs.has(current.url)?favs.delete(current.url):favs.add(current.url);
  localStorage.setItem('tv-favs',JSON.stringify([...favs]));showInfo();applyFilter();
 };
-let hideT;
+let hideT,uiVisible=true,uiPinned=false;
+function setUI(visible,pinned=false){
+ uiVisible=visible;uiPinned=pinned;clearTimeout(hideT);
+ document.body.classList.toggle('hidden-ui',!visible);
+ if(visible&&current){clearTimeout(showInfo.t);$('#infobar').classList.remove('hide');}
+ if(!visible)$('#infobar').classList.add('hide');
+}
 function showUI(){
- document.body.classList.remove('hidden-ui');clearTimeout(hideT);
+ setUI(true,false);
  hideT=setTimeout(()=>{
-  if(started&&!$('#gridWrap').classList.contains('open')&&!$('#drawer').classList.contains('open'))
-   document.body.classList.add('hidden-ui');
+  if(started&&!uiPinned&&!$('#gridWrap').classList.contains('open')&&!$('#drawer').classList.contains('open'))
+   setUI(false,false);
  },4000);
 }
-document.addEventListener('mousemove',showUI);
-document.addEventListener('touchstart',showUI,{passive:true});
+document.addEventListener('click',e=>{
+ if(!started)return;
+ if($('#gridWrap').classList.contains('open')||$('#drawer').classList.contains('open'))return;
+ if(e.target.closest('button,input,select,header,nav,section,#msg,#start,#controls,#topbar,#drawer,#gridWrap'))return;
+ setUI(!uiVisible,true);
+});
 let numBuf='',numT;
 function typeDigit(d){
  numBuf=(numBuf+d).slice(-3);
@@ -435,7 +490,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')focusIdx=Math.max(0,focusIdx-1);
   if(e.key==='ArrowDown')focusIdx=Math.min(filtered.length-1,focusIdx+cols);
   if(e.key==='ArrowUp')focusIdx=Math.max(0,focusIdx-cols);
-  page=Math.floor(focusIdx/pageSize());renderGrid();return;
+  page=Math.floor(focusIdx/pageSize());renderGrid('focus');return;
  }
  switch(e.key.toLowerCase()){
   case 'arrowup':stepChannel(1);break;
@@ -477,7 +532,7 @@ $('#btnCountries').onclick=async()=>{
  const show=()=>{
   const name=sel.value.replace(/ \(\d+\)$/,'');
   countryMode=true;filtered=countryData[name].map((c,i)=>({...c,num:i+1,cat:name}));
-  page=0;focusIdx=0;$('#subcats').innerHTML='';renderGrid();
+  page=0;focusIdx=0;$('#subcats').innerHTML='';renderGrid('top');
   $('#gridTitle').textContent=name+' ـ '+FA_NUM(filtered.length)+' شبکه';
  };
  sel.onchange=show;show();
