@@ -22,6 +22,8 @@ html,body{margin:0;height:100%;overflow:hidden;color:var(--text);
 #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 video{width:100%;height:100%;object-fit:contain;background:#000}
 #embedFrame{width:100%;height:100%;border:0;background:#000}
+#stage:fullscreen,#stage:-webkit-full-screen{width:100%;height:100%;background:#000}
+#stage:fullscreen video,#stage:fullscreen #embedFrame{width:100%;height:100%}
 #vignette{position:fixed;inset:0;pointer-events:none;z-index:5;
  background:linear-gradient(rgba(0,0,0,.45),transparent 18%,transparent 78%,rgba(0,0,0,.55))}
 .ui{transition:opacity .35s,transform .35s}
@@ -184,7 +186,7 @@ select option{color:#111}
 </style>
 </head>
 <body>
-<div id="stage"><video id="video" playsinline></video><iframe id="embedFrame" title="پخش شبکه" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:none"></iframe></div>
+<div id="stage"><video id="video" playsinline></video><iframe id="embedFrame" title="پخش شبکه" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen webkitallowfullscreen mozallowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:none"></iframe></div>
 <div id="vignette"></div>
 <div id="spinner"></div>
 <div id="edge" title="دسته‌بندی‌ها"></div>
@@ -258,7 +260,7 @@ select option{color:#111}
   <button id="btnPadClose" style="width:100%;margin-top:10px;padding:12px;border-radius:14px">بستن</button>
 </div></div>
 
-<div id="embedHelp"><button id="embedHelpGrid">▦ شبکه‌ها</button><button id="embedHelpBack">↩ برگشت</button><button id="embedHelpPrev">⏮ قبلی</button><button id="embedHelpNext">بعدی ⏭</button><a id="embedHelpOpen" href="#" target="_blank" rel="noopener">▶ باز کردن پخش جم</a></div>
+<div id="embedHelp"><button id="embedHelpGrid">▦ شبکه‌ها</button><button id="embedHelpBack">↩ برگشت</button><button id="embedHelpPrev">⏮ قبلی</button><button id="embedHelpNext">بعدی ⏭</button><button id="embedHelpFull" title="تمام‌صفحه">⛶ تمام‌صفحه</button><a id="embedHelpOpen" href="#" target="_blank" rel="noopener">▶ باز کردن پخش جم</a></div>
 <div id="msg"><div class="box glass"><div id="msgText"></div>
 <div class="row"><button id="btnMsgGrid">▦ شبکه‌ها</button>
 <a id="btnOpenGem" href="#" target="_blank" rel="noopener" style="display:none">▶ باز کردن پخش جم</a>
@@ -514,7 +516,30 @@ $('#sourceSel').onchange=e=>{sourceIdx=+e.target.value;showInfo();playSource();}
 $('#qualitySel').onchange=e=>{if(hls)hls.currentLevel=+e.target.value;};
 $('#btnMute').onclick=()=>{video.muted=!video.muted;$('#btnMute').textContent=video.muted?'🔇':'🔊';};
 $('#vol').oninput=e=>{video.volume=e.target.value/100;video.muted=false;$('#btnMute').textContent='🔊';};
-$('#btnFull').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();};
+async function toggleFullscreen(){
+ if(document.fullscreenElement||document.webkitFullscreenElement){
+  try{await (document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen());}catch(e){}
+  return;
+ }
+ const stage=$('#stage');
+ const isEmbed=!!(current&&(current.embed||(current.url||'').includes('fatv.live')||(current.url||'').includes('namakade.com')));
+ try{
+  if(stage.requestFullscreen)await stage.requestFullscreen({navigationUI:'hide'});
+  else if(stage.webkitRequestFullscreen)stage.webkitRequestFullscreen();
+  else if(!isEmbed&&video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+  else throw new Error('fullscreen unsupported');
+ }catch(e){
+  // اگر مرورگر تمام‌صفحه را نداد (مثلاً موبایل)، برای جم صفحه پخش را مستقیم باز کن
+  if(isEmbed){
+   const src=(current.sources&&current.sources[sourceIdx])||{url:current.url};
+   window.open(gemWatchUrl(src.url||current.url),'_blank','noopener');
+  }else if(video.webkitEnterFullscreen){
+   try{video.webkitEnterFullscreen();}catch(_){}
+  }
+ }
+}
+$('#btnFull').onclick=toggleFullscreen;
+$('#embedHelpFull').onclick=toggleFullscreen;
 $('#btnPip').onclick=async()=>{try{document.pictureInPictureElement?await document.exitPictureInPicture():await video.requestPictureInPicture();}catch(e){}};
 $('#btnStar').onclick=()=>{
  if(!current)return;
