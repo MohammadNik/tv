@@ -39,6 +39,12 @@ MANUAL=[
  {'id':'beINSPORTSXTRAenEspanol.us@SD','name':'beIN SPORTS XTRA en Espanol','name_fa':'بی‌این اسپورت اکسترا (اسپانیایی)','logo':'','group':'Sports','url':'https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8','origin':'foreign','cat':'ورزشی','note':'تست نهایی بدون VPN روی گوشی در ایران'},
  {'id':'beINSPORTSXTRA.us@SD','name':'beIN SPORTS XTRA','name_fa':'بی‌این اسپورت اکسترا','logo':'','group':'Sports','url':'https://bein-xtra-bein.amagi.tv/playlist.m3u8','origin':'foreign','cat':'ورزشی','note':'ممکن است پخش نشود (CORS ندارد)؛ تست نهایی بدون VPN روی گوشی در ایران'},
 ]
+# Permanent exclusions requested by Mamad: never re-add these channels.
+EXCLUDED_BASES={'IRIB1','IRIB2','IRIB3','VarzeshTV','IRINN','Nasim','Tamasha','iFilmPersian','TabarestanTV'}
+EXCLUDED_NAMES={'IRIB 1','IRIB 2','IRIB 3','Varzesh TV','IRINN','Nasim','Tamasha','iFilm Persian','Tabarestan TV'}
+def is_excluded(e):
+    base=re.split(r'[.@]',e.get('id',''))[0]
+    return base in EXCLUDED_BASES or clean_name(e.get('name','')) in EXCLUDED_NAMES
 FA={'IRIB1':'شبکه یک','IRIB2':'شبکه دو','IRIB3':'شبکه سه','IRIB4':'شبکه چهار','IRINN':'خبر','IRINN2':'خبر ۲',
 'VarzeshTV':'ورزش','Nasim':'نسیم','Tamasha':'تماشا','NamayeshTV':'نمایش','iFilmPersian':'آی‌فیلم فارسی',
 'PooyaTV':'پویا','Omid':'امید','IRIBOmid':'امید','IRIBMostanad':'مستند','OfoghTV':'افق','QuranTV':'قرآن',
@@ -88,7 +94,7 @@ def main():
     ir=parse(fetch(SRC_IR)); allc=parse(fetch(SRC_ALL)); nexa=parse(fetch(SRC_NEXA))
     by_url={}
     def add(e,origin,cat=None,name_fa=''):
-        if not e.get('url') or e['url'] in by_url: return
+        if not e.get('url') or e['url'] in by_url or is_excluded(e): return
         if e.get('referrer') or e.get('ua'): note='ممکن است پخش نشود (هدر خاص می‌خواهد)'
         elif tested.get(e['url']) is False: note='ممکن است پخش نشود'
         elif not e['url'].startswith('https://'): note='ممکن است پخش نشود (http است)'
@@ -121,7 +127,7 @@ def main():
         epg=[]
     by_base={re.split(r'[.@]',c['id'])[0].lower():c for c in chans}
     for e in epg:
-        if 'رادیو' in e.get('group','') or e['name'].startswith('رادیو'): continue
+        if is_excluded(e) or 'رادیو' in e.get('group','') or e['name'].startswith('رادیو'): continue
         base=re.split(r'[.@]',e['id'])[0].lower()
         target=by_base.get(base)
         if target and e['url'] not in [x['url'] for x in target['sources']]:
@@ -133,8 +139,8 @@ def main():
             c['sources']=[{'url':e['url'],'label':'منبع ۱'}]
             if re.search(r'[\u0600-\u06FF]',e['name']): c['name_fa']=e['name']
             chans.append(c)
-    # only Mazandaran (Tabarestan) among provincial telewebion
-    chans=[c for c in chans if not (c['cat']=='استانی' and 'Tabarestan' not in c['id'])]
+    # no provincial telewebion channels; permanent exclusions stay out
+    chans=[c for c in chans if c['cat']!='استانی' and not is_excluded(c)]
     # full test every source; keep channel if a source plays, or telewebion native-only
     import concurrent.futures, urllib.error, gzip
     from urllib.parse import urljoin
@@ -185,7 +191,7 @@ def main():
         c['note']='ممکن است در بعضی مرورگرها پخش نشود' if c['native_only'] else ''
         kept.append(c)
     chans=kept
-    prio={'IRIB1':1,'IRIB2':2,'IRIB3':3,'VarzeshTV':4,'IRINN':5,'Nasim':6,'Tamasha':7,'iFilmPersian':8,'PersianaSports':9}
+    prio={'PersianaSports':1}
     chans.sort(key=lambda c:(0 if c['origin']=='iranian' else 1,prio.get(re.split(r'[.@]',c['id'])[0],50),(c['name_fa'] or c['name']).lower()))
     for i,c in enumerate(chans,1): c['num']=i
     out={'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':[SRC_IR,SRC_ALL,SRC_NEXA,SRC_EPG],'epg':'https://raw.githubusercontent.com/Samhouston010/persiana-tv-epg/main/final.xml.gz','channels':chans}

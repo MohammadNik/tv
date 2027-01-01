@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T09:37:22.479586+00:00",
+ "updated": "2027-01-01T09:57:22.749797+00:00",
  "sources": [
   "https://iptv-org.github.io/iptv/countries/ir.m3u",
   "https://iptv-org.github.io/iptv/index.m3u",
@@ -8,219 +8,6 @@
  ],
  "epg": "https://raw.githubusercontent.com/Samhouston010/persiana-tv-epg/main/final.xml.gz",
  "channels": [
-  {
-   "id": "IRIB1.ir@SD",
-   "name": "IRIB 1",
-   "name_fa": "شبکه یک",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/IRIBTV1.svg/960px-IRIBTV1.svg.png",
-   "url": "https://ncdn.telewebion.ir/tv1/live/playlist.m3u8",
-   "origin": "iranian",
-   "cat": "عمومی",
-   "group": "General",
-   "quality": "1080p",
-   "playable": true,
-   "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 1,
-   "sources": [
-    {
-     "url": "https://ncdn.telewebion.ir/tv1/live/playlist.m3u8",
-     "label": "منبع ۱",
-     "ok": false,
-     "native_only": true
-    }
-   ],
-   "native_only": true
-  },
-  {
-   "id": "IRIB2.ir@SD",
-   "name": "IRIB 2",
-   "name_fa": "شبکه دو",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/IRIB_TV2_logo.svg/960px-IRIB_TV2_logo.svg.png",
-   "url": "https://ncdn.telewebion.ir/tv2/live/playlist.m3u8",
-   "origin": "iranian",
-   "cat": "عمومی",
-   "group": "General",
-   "quality": "1080p",
-   "playable": true,
-   "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 2,
-   "sources": [
-    {
-     "url": "https://ncdn.telewebion.ir/tv2/live/playlist.m3u8",
-     "label": "منبع ۱",
-     "ok": false,
-     "native_only": true
-    }
-   ],
-   "native_only": true
-  },
-  {
-   "id": "IRIB3.ir@SD",
-   "name": "IRIB 3",
-   "name_fa": "شبکه سه",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/IRIB_TV3_LOGO.svg/960px-IRIB_TV3_LOGO.svg.png",
-   "url": "https://ncdn.telewebion.ir/tv3/live/playlist.m3u8",
-   "origin": "iranian",
-   "cat": "ورزشی",
-   "group": "Sports",
-   "quality": "1082p",
-   "playable": true,
-   "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 3,
-   "sources": [
-    {
-     "url": "https://ncdn.telewebion.ir/tv3/live/playlist.m3u8",
-     "label": "منبع ۱",
-     "ok": false,
-     "native_only": true
-    }
-   ],
-   "native_only": true
-  },
-  {
-   "id": "VarzeshTV.ir@SD",
-   "name": "Varzesh TV",
-   "name_fa": "ورزش",
-   "logo": "https://upload.wikimedia.org/wikipedia/fa/thumb/f/f5/Iribvarzesh2022.png/960px-Iribvarzesh2022.png",
-   "url": "https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8",
-   "origin": "iranian",
-   "cat": "ورزشی",
-   "group": "Sports",
-   "quality": "1082p",
-   "playable": true,
-   "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 4,
-   "sources": [
-    {
-     "url": "https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8",
-     "label": "منبع ۱",
-     "ok": false,
-     "native_only": true
-    }
-   ],
-   "native_only": true
-  },
-  {
-   "id": "IRINN.ir@SD",
-   "name": "IRINN",
-   "name_fa": "خبر",
-   "logo": "https://i.imgur.com/8tzsC9h.png",
-   "url": "https://ncdn.telewebion.ir/irinn/live/playlist.m3u8",
-   "origin": "iranian",
-   "cat": "خبری",
-   "group": "News",
-   "quality": "1080p",
-   "playable": true,
-   "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 5,
-   "sources": [
-    {
-     "url": "https://ncdn.telewebion.ir/irinn/live/playlist.m3u8",
-     "label": "منبع ۱",
-     "ok": false,
-     "native_only": true
-    }
-   ],
-   "native_only": true
-  },
-  {
-   "id": "Nasim.ir@SD",
-   "name": "Nasim",
-   "name_fa": "نسیم",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Nasim_TV_logo.svg/960px-Nasim_TV_logo.svg.png",
-   "url": "https://ncdn.telewebion.ir/nasim/live/playlist.m3u8",
-   "origin": "iranian",
-   "cat": "فیلم و سریال",
-   "group": "Entertainment",
-   "quality": "1080p",
-   "playable": true,
-   "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 6,
-   "sources": [
-    {
-     "url": "https://ncdn.telewebion.ir/nasim/live/playlist.m3u8",
-     "label": "منبع ۱",
-     "ok": false,
-     "native_only": true
-    }
-   ],
-   "native_only": true
-  },
-  {
-   "id": "Tamasha.ir@SD",
-   "name": "Tamasha",
-   "name_fa": "تماشا",
-   "logo": "https://upload.wikimedia.org/wikipedia/fa/thumb/f/f2/IRIB_tamashaTV.svg/960px-IRIB_tamashaTV.svg.png",
-   "url": "https://ncdn.telewebion.ir/hdtest/live/playlist.m3u8",
-   "origin": "iranian",
-   "cat": "فیلم و سریال",
-   "group": "Movies",
-   "quality": "1080p",
-   "playable": true,
-   "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 7,
-   "sources": [
-    {
-     "url": "https://ncdn.telewebion.ir/hdtest/live/playlist.m3u8",
-     "label": "منبع ۱",
-     "ok": false,
-     "native_only": true
-    }
-   ],
-   "native_only": true
-  },
-  {
-   "id": "iFilmPersian.ir@SD",
-   "name": "iFilm Persian",
-   "name_fa": "آی‌فیلم فارسی",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/b/b9/IFILM.png",
-   "url": "https://ncdn.telewebion.ir/ifilm/live/playlist.m3u8",
-   "origin": "iranian",
-   "cat": "فیلم و سریال",
-   "group": "Movies",
-   "quality": "1080p",
-   "playable": true,
-   "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 8,
-   "sources": [
-    {
-     "url": "https://ncdn.telewebion.ir/ifilm/live/playlist.m3u8",
-     "label": "منبع ۱",
-     "ok": false,
-     "native_only": true
-    },
-    {
-     "url": "https://live.presstv.co.uk/hls/ifilmfa.m3u8",
-     "label": "منبع ۲",
-     "ok": true,
-     "native_only": false
-    }
-   ],
-   "native_only": true
-  },
-  {
-   "id": "TabarestanTV.ir@SD",
-   "name": "Tabarestan TV",
-   "name_fa": "طبرستان (مازندران)",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/IRIB_Mazandaran_Last_Orange_Logo.png/960px-IRIB_Mazandaran_Last_Orange_Logo.png",
-   "url": "https://ncdn.telewebion.ir/tabarestan/live/playlist.m3u8",
-   "origin": "iranian",
-   "cat": "استانی",
-   "group": "General",
-   "quality": "576p",
-   "playable": true,
-   "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 9,
-   "sources": [
-    {
-     "url": "https://ncdn.telewebion.ir/tabarestan/live/playlist.m3u8",
-     "label": "منبع ۱",
-     "ok": false,
-     "native_only": true
-    }
-   ],
-   "native_only": true
-  },
   {
    "id": "247BoxTV.ir@SD",
    "name": "247 Box TV",
@@ -233,7 +20,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 10,
+   "num": 1,
    "sources": [
     {
      "url": "https://hls.247box.live/hls/stream.m3u8",
@@ -254,7 +41,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 11,
+   "num": 2,
    "sources": [
     {
      "url": "https://musichls.persiana.live/hls/stream.m3u8",
@@ -275,7 +62,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 12,
+   "num": 3,
    "sources": [
     {
      "url": "https://4kuhls.persiana.live/hls/stream.m3u8",
@@ -296,7 +83,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 13,
+   "num": 4,
    "sources": [
     {
      "url": "https://hls.4utv.live/hls/stream.m3u8",
@@ -317,7 +104,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 14,
+   "num": 5,
    "sources": [
     {
      "url": "https://bozztv.com/1gbw5/tintv2/tintv2/playlist.m3u8",
@@ -338,7 +125,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 15,
+   "num": 6,
    "sources": [
     {
      "url": "https://afrafhls.wns.live/hls/stream.m3u8",
@@ -359,7 +146,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 16,
+   "num": 7,
    "sources": [
     {
      "url": "https://nl.livekadeh.com/hls2/alwilayah_tv.m3u8",
@@ -380,7 +167,7 @@
    "quality": "480i",
    "playable": true,
    "note": "",
-   "num": 17,
+   "num": 8,
    "sources": [
     {
      "url": "https://iptv.almahditv.com/almahditv/playlist.m3u8",
@@ -401,7 +188,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 18,
+   "num": 9,
    "sources": [
     {
      "url": "https://araxhls.wns.live/hls/stream.m3u8",
@@ -422,7 +209,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 19,
+   "num": 10,
    "sources": [
     {
      "url": "https://arkhls.wns.live/hls/stream.m3u8",
@@ -443,7 +230,7 @@
    "quality": "576p",
    "playable": true,
    "note": "",
-   "num": 20,
+   "num": 11,
    "sources": [
     {
      "url": "https://live.asil.tv/asiltv/index.m3u8",
@@ -464,7 +251,7 @@
    "quality": "576p",
    "playable": true,
    "note": "",
-   "num": 21,
+   "num": 12,
    "sources": [
     {
      "url": "https://softverse.b-cdn.net/Assirat/assiratobs/playlist.m3u8",
@@ -485,7 +272,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 22,
+   "num": 13,
    "sources": [
     {
      "url": "https://familyhls.avatv.live/hls/stream.m3u8",
@@ -506,7 +293,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 23,
+   "num": 14,
    "sources": [
     {
      "url": "https://avaserieshls.wns.live/hls/stream.m3u8",
@@ -527,7 +314,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 24,
+   "num": 15,
    "sources": [
     {
      "url": "https://hls.avang.live/hls/stream.m3u8",
@@ -548,7 +335,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 25,
+   "num": 16,
    "sources": [
     {
      "url": "https://cafefhls.wns.live/hls/stream.m3u8",
@@ -569,7 +356,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 26,
+   "num": 17,
    "sources": [
     {
      "url": "https://clshls.wns.live/hls/stream.m3u8",
@@ -590,7 +377,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 27,
+   "num": 18,
    "sources": [
     {
      "url": "https://rdejhls.wns.live/hls/stream.m3u8",
@@ -611,7 +398,7 @@
    "quality": "480i",
    "playable": true,
    "note": "",
-   "num": 28,
+   "num": 19,
    "sources": [
     {
      "url": "https://media.streambrothers.com:1936/8276/8276/playlist.m3u8",
@@ -632,7 +419,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 29,
+   "num": 20,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/baenergy/live/playlist.m3u8",
@@ -663,7 +450,7 @@
      "native_only": false
     }
    ],
-   "num": 30
+   "num": 21
   },
   {
    "id": "ErfanHalghehTV.ca@SD",
@@ -677,7 +464,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 31,
+   "num": 22,
    "sources": [
     {
      "url": "https://hls.erfanhalgheh.live/hls/stream.m3u8",
@@ -698,7 +485,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 32,
+   "num": 23,
    "sources": [
     {
      "url": "https://toonixhls.wns.live/hls/stream.m3u8",
@@ -719,7 +506,7 @@
    "quality": "480i",
    "playable": true,
    "note": "",
-   "num": 33,
+   "num": 24,
    "sources": [
     {
      "url": "https://media.parvizshahbazi.com/ganjehozour/Main_tv/playlist.m3u8",
@@ -740,7 +527,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 34,
+   "num": 25,
    "sources": [
     {
      "url": "https://moviethls.wns.live/hls/stream.m3u8",
@@ -761,7 +548,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 35,
+   "num": 26,
    "sources": [
     {
      "url": "https://gcinemahls.wns.live/hls/stream.m3u8",
@@ -782,7 +569,7 @@
    "quality": "720p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 36,
+   "num": 27,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/habib/live/playlist.m3u8",
@@ -805,7 +592,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 37,
+   "num": 28,
    "sources": [
     {
      "url": "https://streamer1.connectto.com/HIGHVISION_WEB_1205/index.m3u8",
@@ -826,7 +613,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 38,
+   "num": 29,
    "sources": [
     {
      "url": "https://icnet2hls.wns.live/hls/stream.m3u8",
@@ -847,7 +634,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 39,
+   "num": 30,
    "sources": [
     {
      "url": "https://ic3hls.wns.live/hls/stream.m3u8",
@@ -868,7 +655,7 @@
    "quality": "480i",
    "playable": true,
    "note": "",
-   "num": 40,
+   "num": 31,
    "sources": [
     {
      "url": "https://icnet1hls.wns.live/hls/stream.m3u8",
@@ -889,7 +676,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 41,
+   "num": 32,
    "sources": [
     {
      "url": "https://hls.irannrtv.live/hls/stream.m3u8",
@@ -910,7 +697,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 42,
+   "num": 33,
    "sources": [
     {
      "url": "https://iranefardalive.com/stream/live.m3u8",
@@ -937,7 +724,7 @@
    "quality": "2160p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 43,
+   "num": 34,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/faratar/live/playlist.m3u8",
@@ -960,7 +747,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 44,
+   "num": 35,
    "sources": [
     {
      "url": "https://klmhls.wns.live/hls/stream.m3u8",
@@ -981,7 +768,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 45,
+   "num": 36,
    "sources": [
     {
      "url": "https://kjhls.wns.live/hls/stream.m3u8",
@@ -1002,7 +789,7 @@
    "quality": "720p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 46,
+   "num": 37,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/labbayk/live/playlist.m3u8",
@@ -1025,7 +812,7 @@
    "quality": "576i",
    "playable": true,
    "note": "",
-   "num": 47,
+   "num": 38,
    "sources": [
     {
      "url": "https://cdn3.wowza.com/5/aVJETlF0UFdmYTFu/LWPP/ngrp:persia.stream_all/playlist.m3u8",
@@ -1046,7 +833,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 48,
+   "num": 39,
    "sources": [
     {
      "url": "https://hls.maahtv.live/hls/stream.m3u8",
@@ -1067,7 +854,7 @@
    "quality": "576i",
    "playable": true,
    "note": "",
-   "num": 49,
+   "num": 40,
    "sources": [
     {
      "url": "https://livefa.marjaeyattv.com/mtv_fa/playlist.m3u8",
@@ -1088,7 +875,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 50,
+   "num": 41,
    "sources": [
     {
      "url": "https://metafilmhls.wns.live/hls/stream.m3u8",
@@ -1109,7 +896,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 51,
+   "num": 42,
    "sources": [
     {
      "url": "https://iptv.mihantv.com/mihantv/playlist.m3u8",
@@ -1130,7 +917,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 52,
+   "num": 43,
    "sources": [
     {
      "url": "https://mtchls.wns.live/hls/stream.m3u8",
@@ -1151,7 +938,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 53,
+   "num": 44,
    "sources": [
     {
      "url": "https://tv.iraniancongress.com/stream/tv.m3u8",
@@ -1172,7 +959,7 @@
    "quality": "576i",
    "playable": true,
    "note": "",
-   "num": 54,
+   "num": 45,
    "sources": [
     {
      "url": "https://hls.navahang.live/hls/stream.m3u8",
@@ -1193,7 +980,7 @@
    "quality": "576i",
    "playable": false,
    "note": "ممکن است پخش نشود",
-   "num": 55,
+   "num": 46,
    "sources": [
     {
      "url": "https://cdn.bestream.io:19360/elfaro4/elfaro4.m3u8",
@@ -1214,7 +1001,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 56,
+   "num": 47,
    "sources": [
     {
      "url": "https://oitnhls.wns.live/hls/stream.m3u8",
@@ -1235,7 +1022,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 57,
+   "num": 48,
    "sources": [
     {
      "url": "https://hls.oxir.live/hls/stream.m3u8",
@@ -1256,7 +1043,7 @@
    "quality": "720p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 58,
+   "num": 49,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/palestine/live/playlist.m3u8",
@@ -1279,7 +1066,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 59,
+   "num": 50,
    "sources": [
     {
      "url": "https://parshls.wns.live/hls/stream.m3u8",
@@ -1300,7 +1087,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 60,
+   "num": 51,
    "sources": [
     {
      "url": "https://uni01rtmp.tulix.tv/kensecure/pjtv.stream/playlist.m3u8",
@@ -1321,7 +1108,7 @@
    "quality": "480i",
    "playable": true,
    "note": "",
-   "num": 61,
+   "num": 52,
    "sources": [
     {
      "url": "https://hls.keshishhamid.live/hls/stream.m3u8",
@@ -1342,7 +1129,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 62,
+   "num": 53,
    "sources": [
     {
      "url": "https://uni6rtmp.tulix.tv/ucur1/Payvand/playlist.m3u8",
@@ -1363,7 +1150,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 63,
+   "num": 54,
    "sources": [
     {
      "url": "https://iptv.tapesh.tv/tapesh/playlist.m3u8",
@@ -1384,7 +1171,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 64,
+   "num": 55,
    "sources": [
     {
      "url": "https://irhls.persiana.live/hls/stream.m3u8",
@@ -1405,7 +1192,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 65,
+   "num": 56,
    "sources": [
     {
      "url": "https://korhls.persiana.live/hls/stream.m3u8",
@@ -1426,7 +1213,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 66,
+   "num": 57,
    "sources": [
     {
      "url": "https://phd2hls.persiana.live/hls/stream.m3u8",
@@ -1447,7 +1234,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 67,
+   "num": 58,
    "sources": [
     {
      "url": "https://noshls.persiana.live/hls/stream.m3u8",
@@ -1468,7 +1255,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 68,
+   "num": 59,
    "sources": [
     {
      "url": "https://euhls.persiana.live/hls/stream.m3u8",
@@ -1489,7 +1276,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 69,
+   "num": 60,
    "sources": [
     {
      "url": "https://ptravelhls.persiana.live/hls/stream.m3u8",
@@ -1510,7 +1297,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 70,
+   "num": 61,
    "sources": [
     {
      "url": "https://turkhls.persiana.live/hls/stream.m3u8",
@@ -1531,7 +1318,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 71,
+   "num": 62,
    "sources": [
     {
      "url": "https://raphls.persiana.live/hls/stream.m3u8",
@@ -1552,7 +1339,7 @@
    "quality": "576p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 72,
+   "num": 63,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/javaneh/live/playlist.m3u8",
@@ -1575,7 +1362,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 73,
+   "num": 64,
    "sources": [
     {
      "url": "https://live4.presstv.ir/live/smil:presstvfr.smil/playlist.m3u8",
@@ -1596,7 +1383,7 @@
    "quality": "480i",
    "playable": true,
    "note": "",
-   "num": 74,
+   "num": 65,
    "sources": [
     {
      "url": "https://hls.rahenejat.live/hls/stream.m3u8",
@@ -1617,7 +1404,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 75,
+   "num": 66,
    "sources": [
     {
      "url": "https://avr.host247.net/live/rasoulallahtv/playlist.m3u8",
@@ -1646,7 +1433,7 @@
      "native_only": false
     }
    ],
-   "num": 76
+   "num": 67
   },
   {
    "id": "RJTV.us@SD",
@@ -1660,7 +1447,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 77,
+   "num": 68,
    "sources": [
     {
      "url": "https://rjtvhls.wns.live/hls/stream.m3u8",
@@ -1681,7 +1468,7 @@
    "quality": "576i",
    "playable": true,
    "note": "",
-   "num": 78,
+   "num": 69,
    "sources": [
     {
      "url": "https://sat7phls.wns.live/hls/stream.m3u8",
@@ -1702,7 +1489,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 79,
+   "num": 70,
    "sources": [
     {
      "url": "https://setarehhls.wns.live/hls/stream.m3u8",
@@ -1731,7 +1518,7 @@
      "native_only": false
     }
    ],
-   "num": 80
+   "num": 71
   },
   {
    "id": "Shabakeh7.us",
@@ -1745,7 +1532,7 @@
    "quality": "480i",
    "playable": true,
    "note": "",
-   "num": 81,
+   "num": 72,
    "sources": [
     {
      "url": "https://sh7hls.wns.live/hls/stream.m3u8",
@@ -1766,7 +1553,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 82,
+   "num": 73,
    "sources": [
     {
      "url": "https://slonehls.wns.live/hls/stream.m3u8",
@@ -1787,7 +1574,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 83,
+   "num": 74,
    "sources": [
     {
      "url": "https://sltwohls.wns.live/hls/stream.m3u8",
@@ -1808,7 +1595,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 84,
+   "num": 75,
    "sources": [
     {
      "url": "https://t2hls.wns.live/hls/stream.m3u8",
@@ -1829,7 +1616,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 85,
+   "num": 76,
    "sources": [
     {
      "url": "https://hls.nejat.live/hls/stream.m3u8",
@@ -1850,7 +1637,7 @@
    "quality": "480i",
    "playable": true,
    "note": "",
-   "num": 86,
+   "num": 77,
    "sources": [
     {
      "url": "https://tulixcdn.akamaized.net/tintv6/tintv/tintv/playlist.m3u8",
@@ -1871,7 +1658,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 87,
+   "num": 78,
    "sources": [
     {
      "url": "https://hls.tmtv.live/hls/stream.m3u8",
@@ -1892,7 +1679,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 88,
+   "num": 79,
    "sources": [
     {
      "url": "https://itnhls.wns.live/hls/stream.m3u8",
@@ -1913,7 +1700,7 @@
    "quality": "720p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 89,
+   "num": 80,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/nava/live/playlist.m3u8",
@@ -1936,7 +1723,7 @@
    "quality": "480i",
    "playable": true,
    "note": "",
-   "num": 90,
+   "num": 81,
    "sources": [
     {
      "url": "https://nl.livekadeh.com/hls2/velayattv.m3u8",
@@ -1957,7 +1744,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 91,
+   "num": 82,
    "sources": [
     {
      "url": "https://avr.host247.net/live/WiseHumanTv/playlist.m3u8",
@@ -1978,7 +1765,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 92,
+   "num": 83,
    "sources": [
     {
      "url": "https://live.yourtime.tv/hls/stream.m3u8",
@@ -1999,7 +1786,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 93,
+   "num": 84,
    "sources": [
     {
      "url": "https://zedhls.wns.live/hls/stream.m3u8",
@@ -2020,7 +1807,7 @@
    "quality": "576p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 94,
+   "num": 85,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/amouzesh/live/playlist.m3u8",
@@ -2051,7 +1838,7 @@
      "native_only": false
     }
    ],
-   "num": 95
+   "num": 86
   },
   {
    "id": "OfoghTV.ir@SD",
@@ -2065,7 +1852,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 96,
+   "num": 87,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/ofogh/live/playlist.m3u8",
@@ -2097,7 +1884,7 @@
     }
    ],
    "native_only": true,
-   "num": 97
+   "num": 88
   },
   {
    "id": "الکوثر",
@@ -2120,7 +1907,7 @@
     }
    ],
    "native_only": true,
-   "num": 98
+   "num": 89
   },
   {
    "id": "IRIBOmid.ir@SD",
@@ -2134,7 +1921,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 99,
+   "num": 90,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/omid/live/playlist.m3u8",
@@ -2157,7 +1944,7 @@
    "quality": "576i",
    "playable": true,
    "note": "",
-   "num": 100,
+   "num": 91,
    "sources": [
     {
      "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-persia/818ee8e4b592dc497608f066d825bfb4/index.m3u8",
@@ -2184,7 +1971,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 101,
+   "num": 92,
    "sources": [
     {
      "url": "https://hlspackager.akamaized.net/live/DB/IRAN_INTERNATIONAL/HLS/IRAN_INTERNATIONAL.m3u8",
@@ -2211,7 +1998,7 @@
    "quality": "576i",
    "playable": true,
    "note": "",
-   "num": 102,
+   "num": 93,
    "sources": [
     {
      "url": "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/mobile_wifi_main_hd_abr_v2.m3u8",
@@ -2247,7 +2034,7 @@
     }
    ],
    "native_only": true,
-   "num": 103
+   "num": 94
   },
   {
    "id": "تلوبیون اسپرت 2",
@@ -2270,7 +2057,7 @@
     }
    ],
    "native_only": true,
-   "num": 104
+   "num": 95
   },
   {
    "id": "تلوبیون اسپرت 3",
@@ -2293,7 +2080,7 @@
     }
    ],
    "native_only": true,
-   "num": 105
+   "num": 96
   },
   {
    "id": "IRINN2.ir@SD",
@@ -2307,7 +2094,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 106,
+   "num": 97,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/irinn2/live/playlist.m3u8",
@@ -2338,7 +2125,7 @@
      "native_only": false
     }
    ],
-   "num": 107
+   "num": 98
   },
   {
    "id": "سان موزیک",
@@ -2360,7 +2147,7 @@
      "native_only": false
     }
    ],
-   "num": 108
+   "num": 99
   },
   {
    "id": "SalamatTV.ir@SD",
@@ -2374,7 +2161,7 @@
    "quality": "576p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 109,
+   "num": 100,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/salamat/live/playlist.m3u8",
@@ -2397,7 +2184,7 @@
    "quality": "576p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 110,
+   "num": 101,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/tv4/live/playlist.m3u8",
@@ -2420,7 +2207,7 @@
    "quality": "480i",
    "playable": true,
    "note": "",
-   "num": 111,
+   "num": 102,
    "sources": [
     {
      "url": "https://voaphls.wns.live/hls/stream.m3u8",
@@ -2447,7 +2234,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 112,
+   "num": 103,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/quran/live/playlist.m3u8",
@@ -2479,7 +2266,7 @@
     }
    ],
    "native_only": true,
-   "num": 113
+   "num": 104
   },
   {
    "id": "IRIBMostanad.ir@SD",
@@ -2493,7 +2280,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 114,
+   "num": 105,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/mostanad/live/playlist.m3u8",
@@ -2524,7 +2311,7 @@
      "native_only": false
     }
    ],
-   "num": 115
+   "num": 106
   },
   {
    "id": "نت TV",
@@ -2546,7 +2333,7 @@
      "native_only": false
     }
    ],
-   "num": 116
+   "num": 107
   },
   {
    "id": "NamayeshTV.ir@SD",
@@ -2560,7 +2347,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 117,
+   "num": 108,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/namayesh/live/playlist.m3u8",
@@ -2591,7 +2378,7 @@
      "native_only": false
     }
    ],
-   "num": 118
+   "num": 109
   },
   {
    "id": "پرس تی‌وی",
@@ -2614,7 +2401,7 @@
     }
    ],
    "native_only": true,
-   "num": 119
+   "num": 110
   },
   {
    "id": "PersianaFamily.fr@SD",
@@ -2628,7 +2415,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 120,
+   "num": 111,
    "sources": [
     {
      "url": "https://familyhls.persiana.live/hls/stream.m3u8",
@@ -2649,7 +2436,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 121,
+   "num": 112,
    "sources": [
     {
      "url": "https://onehls.persiana.live/hls/stream.m3u8",
@@ -2670,7 +2457,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 122,
+   "num": 113,
    "sources": [
     {
      "url": "https://cinehls.persiana.live/hls/stream.m3u8",
@@ -2691,7 +2478,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 123,
+   "num": 114,
    "sources": [
     {
      "url": "https://fighthls.persiana.live/hls/stream.m3u8",
@@ -2712,7 +2499,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 124,
+   "num": 115,
    "sources": [
     {
      "url": "https://sonhls.persiana.live/hls/stream.m3u8",
@@ -2733,7 +2520,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 125,
+   "num": 116,
    "sources": [
     {
      "url": "https://scihls.persiana.live/hls/stream.m3u8",
@@ -2754,7 +2541,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 126,
+   "num": 117,
    "sources": [
     {
      "url": "https://comedyhls.persiana.live/hls/stream.m3u8",
@@ -2775,7 +2562,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 127,
+   "num": 118,
    "sources": [
     {
      "url": "https://junhls.persiana.live/hls/stream.m3u8",
@@ -2796,7 +2583,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "ممکن است در بعضی مرورگرها پخش نشود",
-   "num": 128,
+   "num": 119,
    "sources": [
     {
      "url": "https://ncdn.telewebion.ir/pooya/live/playlist.m3u8",
@@ -2819,7 +2606,7 @@
    "quality": "576i",
    "playable": true,
    "note": "",
-   "num": 129,
+   "num": 120,
    "sources": [
     {
      "url": "https://pmchls.wns.live/hls/stream.m3u8",
@@ -2840,7 +2627,7 @@
    "quality": "576i",
    "playable": true,
    "note": "",
-   "num": 130,
+   "num": 121,
    "sources": [
     {
      "url": "https://pmcrohls.wns.live/hls/stream.m3u8",
@@ -2869,7 +2656,7 @@
      "native_only": false
     }
    ],
-   "num": 131
+   "num": 122
   },
   {
    "id": "Al Arabiya",
@@ -2891,7 +2678,7 @@
      "native_only": false
     }
    ],
-   "num": 132
+   "num": 123
   },
   {
    "id": "Al Jazeera Arabic",
@@ -2913,7 +2700,7 @@
      "native_only": false
     }
    ],
-   "num": 133
+   "num": 124
   },
   {
    "id": "BBC-Earth",
@@ -2935,7 +2722,7 @@
      "native_only": false
     }
    ],
-   "num": 134
+   "num": 125
   },
   {
    "id": "CBS News",
@@ -2957,7 +2744,7 @@
      "native_only": false
     }
    ],
-   "num": 135
+   "num": 126
   },
   {
    "id": "Fashion TV",
@@ -2979,7 +2766,7 @@
      "native_only": false
     }
    ],
-   "num": 136
+   "num": 127
   },
   {
    "id": "Miami TV",
@@ -3001,7 +2788,7 @@
      "native_only": false
     }
    ],
-   "num": 137
+   "num": 128
   },
   {
    "id": "Russia Today",
@@ -3023,7 +2810,7 @@
      "native_only": false
     }
    ],
-   "num": 138
+   "num": 129
   },
   {
    "id": "Travelxp",
@@ -3045,7 +2832,7 @@
      "native_only": false
     }
    ],
-   "num": 139
+   "num": 130
   },
   {
    "id": "True-Crime",
@@ -3067,7 +2854,7 @@
      "native_only": false
     }
    ],
-   "num": 140
+   "num": 131
   },
   {
    "id": "WION",
@@ -3089,7 +2876,7 @@
      "native_only": false
     }
    ],
-   "num": 141
+   "num": 132
   },
   {
    "id": "AutenticHistory.de@SD",
@@ -3103,7 +2890,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 142,
+   "num": 133,
    "sources": [
     {
      "url": "https://9e754fa707344ccca6d84955c8fcaf36.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticHistory/playlist.m3u8",
@@ -3124,7 +2911,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 143,
+   "num": 134,
    "sources": [
     {
      "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8",
@@ -3145,7 +2932,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 144,
+   "num": 135,
    "sources": [
     {
      "url": "https://hlspackager.akamaized.net/live/DB/i24_ENGLISH/HLS/i24_ENGLISH.m3u8",
@@ -3166,7 +2953,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 145,
+   "num": 136,
    "sources": [
     {
      "url": "https://wurl120sports.global.transmit.live/hls/6865b0ce3b41686108809e5a/v1/stadium_gracenote/vizio_us/latest/main/hls/playlist.m3u8",
@@ -3187,7 +2974,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 146,
+   "num": 137,
    "sources": [
     {
      "url": "https://dash4.antik.sk/live/test_skynews/playlist.m3u8",
@@ -3208,7 +2995,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 147,
+   "num": 138,
    "sources": [
     {
      "url": "https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8",
@@ -3229,7 +3016,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 148,
+   "num": 139,
    "sources": [
     {
      "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
@@ -3256,7 +3043,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 149,
+   "num": 140,
    "sources": [
     {
      "url": "https://live-discovery.asharq.com/asharq.m3u8",
@@ -3277,7 +3064,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 150,
+   "num": 141,
    "sources": [
     {
      "url": "https://cdn.pishow.tv/ott/live/455/master.m3u8",
@@ -3304,7 +3091,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 151,
+   "num": 142,
    "sources": [
     {
      "url": "https://amc-rushbyamc-1-us.vizio.wurl.tv/playlist.m3u8",
@@ -3325,7 +3112,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 152,
+   "num": 143,
    "sources": [
     {
      "url": "https://abcnews-livestreams.akamaized.net/out/v1/42a9b78d0a1f4b6599bbdfb1ae512bc4/abcn-live-01-cmaf-manifest/abcn-live-01-index.m3u8",
@@ -3346,7 +3133,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 153,
+   "num": 144,
    "sources": [
     {
      "url": "https://bloomberg.com/media-manifest/streams/asia.m3u8",
@@ -3373,7 +3160,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 154,
+   "num": 145,
    "sources": [
     {
      "url": "https://newidco-babysharktv-1-us.roku.wurl.tv/playlist.m3u8",
@@ -3394,7 +3181,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 155,
+   "num": 146,
    "sources": [
     {
      "url": "https://cdn.fast.jwp.services/v1/channel/1_jB6940Ei_TvhvIHDL/manifest.m3u8",
@@ -3414,7 +3201,7 @@
    "cat": "ورزشی",
    "note": "تست نهایی بدون VPN روی گوشی در ایران",
    "playable": null,
-   "num": 156,
+   "num": 147,
    "sources": [
     {
      "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8",
@@ -3435,7 +3222,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 157,
+   "num": 148,
    "sources": [
     {
      "url": "https://dash2.antik.sk/live/test_bbc_world/playlist.m3u8",
@@ -3462,7 +3249,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 158,
+   "num": 149,
    "sources": [
     {
      "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01131-tracetv-tracebrazuca-samsungbr/playlist.m3u8",
@@ -3483,7 +3270,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 159,
+   "num": 150,
    "sources": [
     {
      "url": "https://d6ef3usc6d9cl.cloudfront.net/Tastemade_Travel.m3u8",
@@ -3504,7 +3291,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 160,
+   "num": 151,
    "sources": [
     {
      "url": "https://mumbai-edge.smartplaytv.in/TRTWorld/index.m3u8",
@@ -3525,7 +3312,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 161,
+   "num": 152,
    "sources": [
     {
      "url": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8",
@@ -3546,7 +3333,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 162,
+   "num": 153,
    "sources": [
     {
      "url": "https://amg01644-amg01644c1-amgplt0343.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg01644-amg01644c1-amgplt0343/playlist.m3u8",
@@ -3573,7 +3360,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 163,
+   "num": 154,
    "sources": [
     {
      "url": "https://a-cdn.klowdtv.com/live1/smc_720p/playlist.m3u8",
@@ -3594,7 +3381,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 164,
+   "num": 155,
    "sources": [
     {
      "url": "https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8",
@@ -3615,7 +3402,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 165,
+   "num": 156,
    "sources": [
     {
      "url": "https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv/master.m3u8",
@@ -3642,7 +3429,7 @@
    "quality": "1080p",
    "playable": false,
    "note": "ممکن است پخش نشود",
-   "num": 166,
+   "num": 157,
    "sources": [
     {
      "url": "https://france24.lls.pbs.org/index.m3u8",
@@ -3669,7 +3456,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 167,
+   "num": 158,
    "sources": [
     {
      "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
@@ -3690,7 +3477,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 168,
+   "num": 159,
    "sources": [
     {
      "url": "https://failarmy-international-au.samsung.wurl.tv/playlist.m3u8",
@@ -3711,7 +3498,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 169,
+   "num": 160,
    "sources": [
     {
      "url": "https://amg00353-lionsgatestudio-moviesphere-xumo-zh5u0.amagi.tv/playlist.m3u8",
@@ -3732,7 +3519,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 170,
+   "num": 161,
    "sources": [
     {
      "url": "https://nmx1ota.akamaized.net/hls/live/2107010/Live_1/index.m3u8",
@@ -3759,7 +3546,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 171,
+   "num": 162,
    "sources": [
     {
      "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/nickelodeon/live.livx/playlist.m3u8",
@@ -3780,7 +3567,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 172,
+   "num": 163,
    "sources": [
     {
      "url": "https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991709",
@@ -3801,7 +3588,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 173,
+   "num": 164,
    "sources": [
     {
      "url": "https://dqga3jatxofgx.cloudfront.net/WildEarth.m3u8",
@@ -3822,7 +3609,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 174,
+   "num": 165,
    "sources": [
     {
      "url": "https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8",
@@ -3843,7 +3630,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 175,
+   "num": 166,
    "sources": [
     {
      "url": "https://hls.livecdn.io/cheddar.com/cheddar/playlist.m3u8",
@@ -3864,7 +3651,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 176,
+   "num": 167,
    "sources": [
     {
      "url": "https://tv-m3u8.onrender.com/rec/CARTON_NETWORK.m3u8",
@@ -3885,7 +3672,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 177,
+   "num": 168,
    "sources": [
     {
      "url": "https://cmc-cmctv-cineverse.amagi.tv/playlist.m3u8",
@@ -3906,7 +3693,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 178,
+   "num": 169,
    "sources": [
     {
      "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischannelnl-samsungnl/playlist.m3u8",
@@ -3927,7 +3714,7 @@
    "quality": "720p",
    "playable": true,
    "note": "",
-   "num": 179,
+   "num": 170,
    "sources": [
     {
      "url": "https://a-cdn.klowdtv.com/live3/clubbingtv_720p/playlist.m3u8",
@@ -3948,7 +3735,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 180,
+   "num": 171,
    "sources": [
     {
      "url": "https://lotus.stingray.com/manifest/qello-qello001-montreal/samsungtvplus/master.m3u8",
@@ -3969,7 +3756,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 181,
+   "num": 172,
    "sources": [
     {
      "url": "https://eafbca58.wurl.com/master/319dc4325e352117ff2ba16d22f2fb8968990c39/U2VsZWN0VFZfQ3VyaW9zaXR5Tk9XVVNfSExT/playlist.m3u8",
@@ -3990,7 +3777,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 182,
+   "num": 173,
    "sources": [
     {
      "url": "https://d6dg3ebeih71x.cloudfront.net/Gravitas_Movies.m3u8",
@@ -4011,7 +3798,7 @@
    "quality": "1080p",
    "playable": true,
    "note": "",
-   "num": 183,
+   "num": 174,
    "sources": [
     {
      "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_1/live.livx/playlist.m3u8",
@@ -4032,7 +3819,7 @@
    "quality": "",
    "playable": true,
    "note": "",
-   "num": 184,
+   "num": 175,
    "sources": [
     {
      "url": "https://dash4.antik.sk/live/test_euronews/playlist.m3u8",
