@@ -58,6 +58,16 @@ GEM_EMBED=[
  ('gem-pixel-187ayp0','GEM Pixel','جم پیکسل','سایر','https://fatv.live/logo/2df4014453074538ad47ce4e75daf4ed-GEMPixel.jpg'),
  ('gem-sports-2-193avx9','GEM Sports 2','جم اسپورت ۲','ورزشی','https://fatv.live/logo/74af625b71e64597a53edef65c81c15f-GEMST.jpg'),
 ]
+# GEM channels fatv does not carry; external watch pages opened inside the site
+# (iframe) with an "open playback" button as fallback if framing is blocked.
+GEM_EXTERNAL=[
+ ('babak-gem-tv','GEM TV','جم تی‌وی','فیلم و سریال','https://babaktv.com/gem-tv/'),
+ ('babak-gem-series','GEM Series','جم سریز','فیلم و سریال','https://babaktv.com/gem-series/'),
+ ('bios-gem-drama','GEM Drama','جم دراما','فیلم و سریال','https://bios-tv.com/watch/GEMDramaPlus.tr'),
+ ('babak-gem-rubix','GEM Rubix','جم روبیکس','فیلم و سریال','https://babaktv.com/gem-rubix/'),
+ ('babak-gem-river','GEM River','جم ریور','فیلم و سریال','https://babaktv.com/gem-river/'),
+ ('babak-gem-onyx','GEM Onyx','جم اونیکس','فیلم و سریال','https://babaktv.com/gem-onyx/'),
+]
 def gem_embed_channels():
     out=[]
     for slug,name,fa,cat,logo in GEM_EMBED:
@@ -65,6 +75,12 @@ def gem_embed_channels():
         out.append({'id':f'fatv-{slug}','name':name,'name_fa':fa,'logo':logo,'url':url,
           'origin':'iranian','cat':cat,'group':'GEM Group','quality':'','playable':True,
           'note':'پخش از fatv.live داخل همین سایت','embed':True,
+          'sources':[{'url':url,'label':'پخش جم','ok':True}]})
+    for cid,name,fa,cat,url in GEM_EXTERNAL:
+        site=url.split('/')[2]
+        out.append({'id':cid,'name':name,'name_fa':fa,'logo':'https://fatv.live/logo/GEMGeneral.jpg','url':url,
+          'origin':'iranian','cat':cat,'group':'GEM Group','quality':'','playable':True,
+          'note':f'پخش از {site}؛ اگر داخل سایت نیامد دکمه «باز کردن پخش جم» را بزن','embed':True,
           'sources':[{'url':url,'label':'پخش جم','ok':True}]})
     return out
 
