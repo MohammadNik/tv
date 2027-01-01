@@ -11,14 +11,12 @@
 :root{
  --accent:#ffb300;--accent2:#ff7847;--glass:rgba(18,20,28,.62);--glass2:rgba(28,31,42,.72);
  --line:rgba(255,255,255,.14);--text:#f5f7fa;--muted:#aeb8c6;--radius:18px;
- --shadow:0 18px 50px rgba(0,0,0,.55);
+ --shadow:0 8px 24px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;color:var(--text);
  font-family:Vazirmatn,Tahoma,Arial,sans-serif;
- background:radial-gradient(1100px 600px at 85% -10%,#3a2a12 0%,transparent 55%),
- radial-gradient(900px 700px at -10% 110%,#12263a 0%,transparent 55%),
- linear-gradient(160deg,#0b0d13,#05070b 60%,#090b10)}
+ background:linear-gradient(160deg,#10131c,#05070b 60%,#090b10)}
 #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 video{width:100%;height:100%;object-fit:contain;background:#000}
 #embedFrame{width:100%;height:100%;border:0;background:#000}
@@ -26,21 +24,20 @@ video{width:100%;height:100%;object-fit:contain;background:#000}
 #stage:fullscreen video,#stage:fullscreen #embedFrame{width:100%;height:100%}
 #vignette{position:fixed;inset:0;pointer-events:none;z-index:5;
  background:linear-gradient(rgba(0,0,0,.45),transparent 18%,transparent 78%,rgba(0,0,0,.55))}
-.ui{transition:opacity .35s,transform .35s}
+.ui{transition:opacity .18s}
 .hidden-ui .ui{opacity:0;pointer-events:none}
 .hidden-ui #infobar{opacity:0!important;transform:translateY(16px);pointer-events:none}
 .hidden-ui #edge{pointer-events:none}
 button,select,input{font-family:inherit;color:var(--text);background:rgba(255,255,255,.07);
  border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14.5px;cursor:pointer;
- transition:background .2s,border-color .2s,transform .15s}
+}
 button:hover{border-color:rgba(255,179,0,.7);background:rgba(255,255,255,.12)}
 button:active{transform:scale(.96)}
 button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#161006;font-weight:800;border-color:transparent}
 button:disabled{opacity:.35;cursor:default}
 select{max-width:150px}
 select option{color:#111}
-.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
- border:1px solid var(--line);box-shadow:var(--shadow)}
+.glass{background:rgba(18,20,28,.92);border:1px solid var(--line);box-shadow:var(--shadow)}
 /* ---------- top bar ---------- */
 #topbar{position:fixed;top:14px;right:16px;left:16px;z-index:30;display:flex;align-items:center;gap:8px;
  padding:9px 14px;border-radius:20px}
@@ -63,7 +60,7 @@ select option{color:#111}
 #scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:65;opacity:0;pointer-events:none;transition:opacity .25s}
 #scrim.on{opacity:1;pointer-events:auto}
 #drawer{position:fixed;top:0;right:0;height:100%;width:308px;max-width:88vw;z-index:70;
- transform:translateX(106%);transition:transform .3s cubic-bezier(.2,.8,.25,1);
+ transform:translateX(106%);transition:transform .18s ease-out;
  padding:20px 16px;display:flex;flex-direction:column;border-radius:26px 0 0 26px}
 #drawer.open{transform:none}
 #drawer h2{margin:2px 4px 14px;font-size:20px;font-weight:800}
@@ -76,9 +73,8 @@ select option{color:#111}
 #drawer .hint{margin-top:auto;color:var(--muted);font-size:12.5px;line-height:2;padding:0 4px}
 /* ---------- channel grid ---------- */
 #gridWrap{position:fixed;inset:0;z-index:60;border-radius:0;padding:18px 20px calc(14px + env(safe-area-inset-bottom));height:100dvh;max-height:100dvh;overflow:hidden;
- transform:translateY(112%);transition:transform .32s cubic-bezier(.2,.8,.25,1);
- display:flex;flex-direction:column;background:var(--glass2);backdrop-filter:blur(22px) saturate(1.4);
- -webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--line);box-shadow:var(--shadow)}
+ transform:translateY(112%);transition:transform .18s ease-out;
+ display:flex;flex-direction:column;background:rgba(22,25,36,.97);border:1px solid var(--line)}
 #gridWrap.open{transform:none}
 #gridHead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:none}
 #gridTitle{margin:0;font-size:21px;font-weight:800}
@@ -93,8 +89,8 @@ select option{color:#111}
 #grid::-webkit-scrollbar-thumb{background:rgba(255,179,0,.55);border-radius:99px}
 .tile{touch-action:pan-y;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.09);border-radius:20px;
  padding:16px 10px 12px;text-align:center;cursor:pointer;display:flex;flex-direction:column;
- align-items:center;justify-content:center;gap:9px;transition:transform .18s,border-color .18s,background .18s}
-.tile:hover,.tile.focus{border-color:rgba(255,179,0,.85);background:rgba(255,255,255,.1);transform:translateY(-3px)}
+ align-items:center;justify-content:center;gap:9px;contain:layout paint}
+.tile:hover,.tile.focus{border-color:rgba(255,179,0,.85);background:rgba(255,255,255,.1)}
 .tile.playing{border-color:#2ecc71;box-shadow:0 0 0 1px #2ecc71 inset}
 .tile .logoBox{width:96px;height:66px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:6px;overflow:hidden}
 .tile img{max-width:100%;max-height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
@@ -112,7 +108,7 @@ select option{color:#111}
 #pager span{color:var(--muted);font-size:13px;flex:none;white-space:nowrap}
 /* ---------- info bar + controls ---------- */
 #infobar{position:fixed;right:16px;left:16px;bottom:96px;z-index:35;border-radius:22px;
- padding:13px 18px;display:flex;gap:16px;align-items:center;transition:opacity .3s,transform .3s}
+ padding:13px 18px;display:flex;gap:16px;align-items:center;transition:opacity .18s}
 #infobar.hide{opacity:0;transform:translateY(16px);pointer-events:none}
 #infobar .logoBox{width:92px;height:64px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:6px;flex:none;overflow:hidden}
 #infobar img{max-width:100%;max-height:100%;object-fit:contain;display:block}
@@ -137,12 +133,12 @@ select option{color:#111}
 #msg .row button,#msg .row a{border-radius:99px;padding:11px 18px;font-weight:800;font-size:15px;text-decoration:none}
 #btnOpenGem{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#161006;border:none}
 #embedHelp{position:fixed;left:10px;bottom:86px;z-index:70;display:none;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 20px)}
-#embedHelp button,#embedHelp a{border-radius:99px;padding:10px 14px;font-weight:800;font-size:13.5px;text-decoration:none;background:rgba(10,12,20,.72);backdrop-filter:blur(16px);border:1px solid var(--line);color:var(--text);min-height:44px}
+#embedHelp button,#embedHelp a{border-radius:99px;padding:10px 14px;font-weight:800;font-size:13.5px;text-decoration:none;background:rgba(10,12,20,.9);border:1px solid var(--line);color:var(--text);min-height:44px}
 #embedHelp a{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#161006;border:none}
 /* ---------- numpad ---------- */
 #numpad{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
 #numpad.open{display:flex}
-#numpad .pad{width:min(420px,100vw);border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));background:var(--glass2);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--line)}
+#numpad .pad{width:min(420px,100vw);border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));background:rgba(22,25,36,.97);border:1px solid var(--line)}
 #numpad .disp{text-align:center;font-size:44px;font-weight:900;color:var(--accent);min-height:58px;letter-spacing:4px}
 #numpad .hint2{text-align:center;color:var(--muted);font-size:13px;margin-bottom:12px;min-height:20px}
 #numpad .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -195,7 +191,7 @@ body.embed-playing #vignette,body.embed-playing #infobar{display:none!important}
 /* ---------- internal zoom (no browser fullscreen needed) ---------- */
 #btnZoomExit{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:96;display:none;
  border-radius:99px;padding:10px 16px;font-weight:800;font-size:14px;min-height:44px;
- background:rgba(10,12,20,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ background:rgba(10,12,20,.9)}
 body.zoomed #btnZoomExit{display:block}
 body.zoomed #stage{position:fixed;inset:0;width:100dvw;height:100dvh;z-index:90;background:#000;overflow:hidden}
 body.zoomed video{width:100dvw;height:100dvh;object-fit:contain}
@@ -209,7 +205,7 @@ body.zoomed #topbar,body.zoomed #controls,body.zoomed #infobar,body.zoomed #vign
 body.zoomed #edge,body.zoomed #embedHelp,body.zoomed #start{display:none!important}
 #zoomHint{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));right:50%;transform:translateX(50%);
  z-index:96;display:none;border-radius:99px;padding:9px 18px;font-weight:800;font-size:14px;white-space:nowrap;
- background:rgba(10,12,20,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line)}
+ background:rgba(10,12,20,.9);border:1px solid var(--line)}
 
 .editBtns{display:none;gap:4px;margin-top:6px}
 body.editing .editBtns{display:flex}
@@ -270,6 +266,7 @@ body.editing #btnResetEdit{display:inline-block}
 <div id="numOverlay"></div>
 
 <div id="controls" class="ui glass">
+  <button id="btnGrid2" title="شبکه‌ها">▦ شبکه‌ها</button>
   <button id="btnNumPad" title="شماره کانال">🔢 شماره کانال</button>
   <button id="btnPrevCh" title="کانال قبلی">⏮ قبلی</button>
   <button id="btnNextCh" title="کانال بعدی">بعدی ⏭</button>
@@ -401,7 +398,7 @@ function applyFilter(){
  renderCats();
 }
 function logoHTML(c){
- return c.logo?`<div class="logoBox"><img src="${esc(c.logo)}" alt="" loading="lazy" data-n="${esc(displayName(c))}"></div>`
+ return c.logo?`<div class="logoBox"><img src="${esc(c.logo)}" alt="" loading="lazy" decoding="async" data-n="${esc(displayName(c))}"></div>`
               :`<div class="ph">${esc(displayName(c).slice(0,2))}</div>`;
 }
 function fixLogos(scope){
@@ -427,36 +424,22 @@ function renderGrid(scrollMode='keep'){
  const PAGE=pageSize(),pages=Math.max(1,Math.ceil(filtered.length/PAGE));
  page=Math.min(Math.max(0,page),pages-1);
  const grid=$('#grid'),oldTop=grid.scrollTop;
- const shown=filtered.length>240?filtered.slice(page*PAGE,(page+1)*PAGE):filtered;
- grid.innerHTML=shown.length?shown.map((c,j)=>{const idx=filtered.length>240?page*PAGE+j:j;return `<div class="tile ${idx===focusIdx?'focus':''} ${current&&c.url===current.url?'playing':''}" data-i="${idx}" tabindex="0">
+ const shown=filtered.slice(page*PAGE,(page+1)*PAGE);
+ grid.innerHTML=shown.length?shown.map((c,j)=>{const idx=page*PAGE+j;return `<div class="tile ${idx===focusIdx?'focus':''} ${current&&c.url===current.url?'playing':''}" data-i="${idx}" tabindex="0">
    ${logoHTML(c)}
    <div class="nm">${favs.has(c.url)?'<span class="fav">★</span> ':''}${esc(displayName(c))}</div>
    <div class="meta">کانال ${FA_NUM(c.num||'')} • ${esc(c.cat||'')}${c.quality?' • '+esc(c.quality):''}${c.sources&&c.sources.length>1?' • '+FA_NUM(c.sources.length)+' منبع':''}</div>
    <div class="editBtns"><button data-act="up" title="بالا">⬆️</button><button data-act="down" title="پایین">⬇️</button><button data-act="rename" title="تغییر نام">✏️</button><button data-act="del" title="حذف">🗑️</button></div></div>`;}
  ).join(''):'<p style="color:var(--muted)">شبکه‌ای پیدا نشد.</p>';
  fixLogos(grid);
- document.querySelectorAll('.tile').forEach(t=>{
-  t.onclick=e=>{
-   const btn=e.target.closest('[data-act]'),c=filtered[+t.dataset.i];
-   if(editMode&&btn){e.stopPropagation();
-    if(btn.dataset.act==='up')moveChannel(c,-1);
-    else if(btn.dataset.act==='down')moveChannel(c,1);
-    else if(btn.dataset.act==='del'){if(confirm('«'+displayName(c)+'» حذف شود؟')){custom.deleted=[...(custom.deleted||[]),chKey(c)];afterEdit();}}
-    else if(btn.dataset.act==='rename'){const n=prompt('نام جدید شبکه:',displayName(c));if(n&&n.trim()){custom.names={...(custom.names||{}),[chKey(c)]:n.trim()};afterEdit();}}
-    return;}
-   if(editMode)return;
-   focusIdx=+t.dataset.i;play(filtered[focusIdx]);openGrid(false);};
-  t.onmouseenter=()=>{focusIdx=+t.dataset.i;
-   document.querySelectorAll('.tile').forEach(x=>x.classList.toggle('focus',+x.dataset.i===focusIdx));};
- });
  let pager=`<button id="pgPrev" ${page===0?'disabled':''}>◀ صفحه قبل</button><div class="nums">`;
  for(let p=0;p<pages;p++)pager+=`<button data-pg="${p}" class="${p===page?'active':''}">${FA_NUM(p+1)}</button>`;
  pager+=`</div><button id="pgNext" ${page>=pages-1?'disabled':''}>صفحه بعد ▶</button><span id="pgLabel">صفحه ${FA_NUM(page+1)} از ${FA_NUM(pages)}</span>`;
  $('#pager').innerHTML=pager;
  const prev=$('#pgPrev'),next=$('#pgNext');
- if(prev)prev.onclick=()=>{page=Math.max(0,page-1);filtered.length>240?renderGrid('top'): (updatePager(),scrollGridToPage());};
- if(next)next.onclick=()=>{page=Math.min(pages-1,page+1);filtered.length>240?renderGrid('top'): (updatePager(),scrollGridToPage());};
- document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{page=+b.dataset.pg;filtered.length>240?renderGrid('top'): (updatePager(),scrollGridToPage());});
+ if(prev)prev.onclick=()=>{page=Math.max(0,page-1);renderGrid('top');};
+ if(next)next.onclick=()=>{page=Math.min(pages-1,page+1);renderGrid('top');};
+ document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{page=+b.dataset.pg;renderGrid('top');});
  requestAnimationFrame(()=>{
   if(scrollMode==='top')grid.scrollTop=0;
   else if(scrollMode==='page')scrollGridToPage();
@@ -465,15 +448,22 @@ function renderGrid(scrollMode='keep'){
   updatePager();
  });
 }
-$('#grid').addEventListener('scroll',()=>{
- const grid=$('#grid'),tiles=[...grid.querySelectorAll('.tile')];
- if(!tiles.length)return;
- const y=grid.scrollTop+grid.offsetTop+8;
- let idx=0;
- for(const t of tiles){if(t.offsetTop<=y)idx=+t.dataset.i;else break;}
- const p=Math.floor(idx/pageSize());
- if(p!==page){page=p;updatePager();}
-},{passive:true});
+$('#grid').addEventListener('click',e=>{
+ const t=e.target.closest('.tile');if(!t)return;
+ const btn=e.target.closest('[data-act]'),c=filtered[+t.dataset.i];if(!c)return;
+ if(editMode&&btn){e.stopPropagation();
+  if(btn.dataset.act==='up')moveChannel(c,-1);
+  else if(btn.dataset.act==='down')moveChannel(c,1);
+  else if(btn.dataset.act==='del'){if(confirm('«'+displayName(c)+'» حذف شود؟')){custom.deleted=[...(custom.deleted||[]),chKey(c)];afterEdit();}}
+  else if(btn.dataset.act==='rename'){const n=prompt('نام جدید شبکه:',displayName(c));if(n&&n.trim()){custom.names={...(custom.names||{}),[chKey(c)]:n.trim()};afterEdit();}}
+  return;}
+ if(editMode)return;
+ focusIdx=+t.dataset.i;play(filtered[focusIdx]);openGrid(false);});
+$('#grid').addEventListener('mouseover',e=>{
+ const t=e.target.closest('.tile');if(!t||+t.dataset.i===focusIdx)return;
+ focusIdx=+t.dataset.i;
+ document.querySelectorAll('.tile.focus').forEach(x=>x.classList.remove('focus'));
+ t.classList.add('focus');});
 function openGrid(open){if(open)openDrawer(false);$('#gridWrap').classList.toggle('open',open);showUI();}
 function openDrawer(open){
  $('#drawer').classList.toggle('open',open);
@@ -484,12 +474,13 @@ $('#drawer').addEventListener('mouseleave',()=>openDrawer(false));
 $('#scrim').onclick=()=>openDrawer(false);
 $('#btnCats').onclick=()=>openDrawer(!$('#drawer').classList.contains('open'));
 $('#btnGrid').onclick=()=>openGrid(!$('#gridWrap').classList.contains('open'));
+$('#btnGrid2').onclick=()=>openGrid(!$('#gridWrap').classList.contains('open'));
 $('#btnCloseGrid').onclick=()=>openGrid(false);
 $('#btnEdit').onclick=()=>{editMode=!editMode;document.body.classList.toggle('editing',editMode);$('#btnEdit').classList.toggle('active',editMode);$('#btnEdit').textContent=editMode?'✓ تمام':'✏️ ویرایش';};
 $('#btnResetEdit').onclick=()=>{if(confirm('همه حذف‌ها و اسم‌ها و ترتیب به حالت اول برگردد؟')){custom={deleted:[],names:{},order:[]};afterEdit();}};
 $('#btnGridCats').onclick=()=>openDrawer(true);
 $('#btnFav').onclick=()=>{mainCat='علاقه‌مندی‌ها';subCat='همه';page=0;applyFilter();openGrid(true);};
-$('#search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();page=0;applyFilter();});
+let searchTimer=null;$('#search').addEventListener('input',e=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{query=e.target.value.trim().toLowerCase();page=0;applyFilter();},150);});
 function epgNow(c){
  const base=(c.id||'').replace(/@.*$/,'');
  const list=epg[base]||epg[c.id]||[],now=Date.now();
