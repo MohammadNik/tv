@@ -57,9 +57,9 @@ select option{color:#111}
 #btnStartGrid{font-size:16px;padding:14px 26px;border-radius:99px}
 /* ---------- drawer (categories, right edge) ---------- */
 #edge{position:fixed;top:0;right:0;width:16px;height:100%;z-index:40}
-#scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:48;opacity:0;pointer-events:none;transition:opacity .25s}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:65;opacity:0;pointer-events:none;transition:opacity .25s}
 #scrim.on{opacity:1;pointer-events:auto}
-#drawer{position:fixed;top:0;right:0;height:100%;width:308px;max-width:88vw;z-index:50;
+#drawer{position:fixed;top:0;right:0;height:100%;width:308px;max-width:88vw;z-index:70;
  transform:translateX(106%);transition:transform .3s cubic-bezier(.2,.8,.25,1);
  padding:20px 16px;display:flex;flex-direction:column;border-radius:26px 0 0 26px}
 #drawer.open{transform:none}
@@ -72,7 +72,7 @@ select option{color:#111}
 .cat.active .n{background:rgba(0,0,0,.22);color:#161006}
 #drawer .hint{margin-top:auto;color:var(--muted);font-size:12.5px;line-height:2;padding:0 4px}
 /* ---------- channel grid ---------- */
-#gridWrap{position:fixed;inset:0;z-index:45;border-radius:0;padding:18px 20px 14px;height:100dvh;
+#gridWrap{position:fixed;inset:0;z-index:60;border-radius:0;padding:18px 20px calc(14px + env(safe-area-inset-bottom));height:100dvh;max-height:100dvh;overflow:hidden;
  transform:translateY(112%);transition:transform .32s cubic-bezier(.2,.8,.25,1);
  display:flex;flex-direction:column;background:var(--glass2);backdrop-filter:blur(22px) saturate(1.4);
  -webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -88,13 +88,13 @@ select option{color:#111}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:13px;margin-top:12px;flex:1;min-height:0;align-content:start;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:4px 2px 10px;scrollbar-width:thin;scrollbar-color:rgba(255,179,0,.55) transparent}
 #grid::-webkit-scrollbar{width:6px}
 #grid::-webkit-scrollbar-thumb{background:rgba(255,179,0,.55);border-radius:99px}
-.tile{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.09);border-radius:20px;
+.tile{touch-action:pan-y;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.09);border-radius:20px;
  padding:16px 10px 12px;text-align:center;cursor:pointer;display:flex;flex-direction:column;
  align-items:center;justify-content:center;gap:9px;transition:transform .18s,border-color .18s,background .18s}
 .tile:hover,.tile.focus{border-color:rgba(255,179,0,.85);background:rgba(255,255,255,.1);transform:translateY(-3px)}
 .tile.playing{border-color:#2ecc71;box-shadow:0 0 0 1px #2ecc71 inset}
 .tile .logoBox{width:96px;height:66px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:6px;overflow:hidden}
-.tile img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.tile img{max-width:100%;max-height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .tile .ph{width:96px;height:66px;border-radius:14px;display:flex;align-items:center;justify-content:center;
  font-size:24px;font-weight:900;color:#fff;background:linear-gradient(135deg,#3b4a63,#141a26)}
 .tile .nm{font-weight:700;font-size:15.5px;line-height:1.5}
@@ -104,7 +104,7 @@ select option{color:#111}
 #pager .nums{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;max-width:min(52vw,560px);scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px}
 #pager .nums::-webkit-scrollbar{display:none}
 #pager .nums button{flex:none;min-width:38px}
-#pgPrev,#pgNext{flex:none;font-weight:800;padding:8px 16px!important}
+#pgPrev,#pgNext{flex:none;font-weight:800;padding:10px 18px!important;min-height:46px;font-size:15.5px}
 #pager button{border-radius:99px;padding:6px 13px}
 #pager span{color:var(--muted);font-size:13px;flex:none;white-space:nowrap}
 /* ---------- info bar + controls ---------- */
@@ -131,6 +131,16 @@ select option{color:#111}
  background:rgba(0,0,0,.55);text-align:center;padding:20px}
 #msg .box{border-radius:24px;padding:30px 34px;max-width:480px;line-height:2}
 #msg .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+/* ---------- numpad ---------- */
+#numpad{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
+#numpad.open{display:flex}
+#numpad .pad{width:min(420px,100vw);border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));background:var(--glass2);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--line)}
+#numpad .disp{text-align:center;font-size:44px;font-weight:900;color:var(--accent);min-height:58px;letter-spacing:4px}
+#numpad .hint2{text-align:center;color:var(--muted);font-size:13px;margin-bottom:12px;min-height:20px}
+#numpad .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#numpad .keys button{font-size:26px;font-weight:800;padding:16px 0;border-radius:16px;min-height:64px}
+#numpad .keys button.go{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#161006;border:none}
+#numpad .keys button.small{font-size:16px}
 /* ---------- mobile ---------- */
 @media(max-width:700px){
  #topbar{top:10px;right:10px;left:10px;padding:7px 10px;border-radius:16px;gap:6px}
@@ -140,11 +150,14 @@ select option{color:#111}
  #start .card{padding:34px 24px;border-radius:24px}
  #start .logo{font-size:60px;letter-spacing:7px}
  #btnStart{font-size:16.5px;padding:13px 28px}
- #gridWrap{inset:0;padding:12px 10px 10px;border-radius:0}
- #pager{gap:5px;padding:6px}
- #pager .nums{max-width:34vw}
- #pgPrev,#pgNext{padding:8px 11px!important}
- #pager span{font-size:12px}
+ #gridWrap{inset:0;padding:12px 10px calc(10px + env(safe-area-inset-bottom));border-radius:0}
+ #gridHead{gap:6px}
+ #gridHead button{padding:8px 10px;font-size:13px}
+ #search{flex:1 1 130px;min-width:110px;padding:9px 12px}
+ #pager{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:8px;border-radius:20px;width:100%}
+ #pager .nums{display:none}
+ #pgPrev,#pgNext{padding:14px 8px!important;min-height:56px;font-size:16.5px;width:100%}
+ #pager span{font-size:13.5px;align-self:center}
  #grid{grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:9px}
  .tile{padding:11px 6px 9px;border-radius:16px;gap:7px}
  .tile .logoBox,.tile .ph{width:72px;height:50px;border-radius:11px}
@@ -199,7 +212,7 @@ select option{color:#111}
 <section id="gridWrap">
   <div id="gridHead">
     <h2 id="gridTitle">شبکه‌ها</h2>
-    <input id="search" type="search" placeholder="جست‌وجوی شبکه…">
+    <input id="search" type="search" inputmode="search" placeholder="جست‌وجوی شبکه یا شماره کانال…">
     <select id="countrySel" style="display:none"></select>
     <button id="btnGridCats">☰ دسته‌بندی</button>
     <button id="btnCountries">🌍 کشورها</button>
@@ -214,6 +227,7 @@ select option{color:#111}
 <div id="numOverlay"></div>
 
 <div id="controls" class="ui glass">
+  <button id="btnNumPad" title="شماره کانال">🔢 شماره کانال</button>
   <button id="btnPrevCh" title="کانال قبلی">⏮ قبلی</button>
   <button id="btnNextCh" title="کانال بعدی">بعدی ⏭</button>
   <button id="btnRecall" title="برگشت به کانال قبلی (L)">↩</button>
@@ -225,6 +239,18 @@ select option{color:#111}
   <button id="btnPip" title="تصویر در تصویر">PiP</button>
   <button id="btnFull" title="تمام‌صفحه (F)">⛶</button>
 </div>
+
+<div id="numpad"><div class="pad">
+  <div class="disp" id="padDisp">—</div>
+  <div class="hint2" id="padHint">شماره کانال را بزن</div>
+  <div class="keys">
+    <button data-k="1">۱</button><button data-k="2">۲</button><button data-k="3">۳</button>
+    <button data-k="4">۴</button><button data-k="5">۵</button><button data-k="6">۶</button>
+    <button data-k="7">۷</button><button data-k="8">۸</button><button data-k="9">۹</button>
+    <button data-k="clear" class="small">⌫ پاک کردن</button><button data-k="0">۰</button><button data-k="go" class="go small">رفتن ▶</button>
+  </div>
+  <button id="btnPadClose" style="width:100%;margin-top:10px;padding:12px;border-radius:14px">بستن</button>
+</div></div>
 
 <div id="msg"><div class="box glass"><div id="msgText"></div>
 <div class="row"><button id="btnRetry">تلاش دوباره</button>
@@ -277,8 +303,12 @@ function applyFilter(){
   `<button data-sub="${esc(s)}" class="${s===subCat?'active':''}">${esc(s)} (${FA_NUM(s==='همه'?list.length:list.filter(c=>c.cat===s).length)})</button>`).join(''):'';
  document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{subCat=b.dataset.sub;page=0;applyFilter();});
  if(subCat!=='همه')list=list.filter(c=>c.cat===subCat);
- if(query)list=list.filter(c=>(displayName(c)+' '+c.name+' '+c.num).toLowerCase().includes(query));
- if(mainCat!=='اخیراً دیده‌شده')list.sort((a,b)=>a.num-b.num);
+ if(query){
+  const q=query.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  list=list.filter(c=>(displayName(c)+' '+c.name).toLowerCase().includes(q)||String(c.num||'')===q||String(c.num||'').startsWith(q));
+  if(/^\d+$/.test(q))list.sort((a,b)=>(String(b.num)===q)-(String(a.num)===q)||a.num-b.num);
+ }
+ if(mainCat!=='اخیراً دیده‌شده'&&!/^[0-9۰-۹٠-٩]+$/.test(query))list.sort((a,b)=>a.num-b.num);
  filtered=list;focusIdx=0;renderGrid('top');
  $('#gridTitle').textContent=countryMode?'شبکه‌های کشور':mainCat+' ـ '+FA_NUM(filtered.length)+' شبکه';
  renderCats();
@@ -303,15 +333,15 @@ function updatePager(){
  if(prev)prev.disabled=page===0;
  if(next)next.disabled=page>=pages-1;
  if(label)label.textContent='صفحه '+FA_NUM(page+1)+' از '+FA_NUM(pages);
- document.querySelector(`[data-pg="${page}"]`)?.scrollIntoView({block:'nearest',inline:'center'});
+ const nums=document.querySelector('#pager .nums'),act=document.querySelector(`[data-pg="${page}"]`);
+ if(nums&&act)nums.scrollTo({left:act.offsetLeft-nums.clientWidth/2+act.clientWidth/2,behavior:'smooth'});
 }
 function renderGrid(scrollMode='keep'){
  const PAGE=pageSize(),pages=Math.max(1,Math.ceil(filtered.length/PAGE));
  page=Math.min(Math.max(0,page),pages-1);
  const grid=$('#grid'),oldTop=grid.scrollTop;
  const shown=filtered.length>240?filtered.slice(page*PAGE,(page+1)*PAGE):filtered;
- grid.innerHTML=shown.length?shown.map((c,j)=>{const idx=filtered.length>240?page*PAGE+j:j;return
-  `<div class="tile ${idx===focusIdx?'focus':''} ${current&&c.url===current.url?'playing':''}" data-i="${idx}" tabindex="0">
+ grid.innerHTML=shown.length?shown.map((c,j)=>{const idx=filtered.length>240?page*PAGE+j:j;return `<div class="tile ${idx===focusIdx?'focus':''} ${current&&c.url===current.url?'playing':''}" data-i="${idx}" tabindex="0">
    ${logoHTML(c)}
    <div class="nm">${favs.has(c.url)?'<span class="fav">★</span> ':''}${esc(displayName(c))}</div>
    <div class="meta">کانال ${FA_NUM(c.num||'')} • ${esc(c.cat||'')}${c.quality?' • '+esc(c.quality):''}${c.sources&&c.sources.length>1?' • '+FA_NUM(c.sources.length)+' منبع':''}</div></div>`;}
@@ -322,9 +352,9 @@ function renderGrid(scrollMode='keep'){
   t.onmouseenter=()=>{focusIdx=+t.dataset.i;
    document.querySelectorAll('.tile').forEach(x=>x.classList.toggle('focus',+x.dataset.i===focusIdx));};
  });
- let pager=`<button id="pgPrev" ${page===0?'disabled':''}>◀ قبلی</button><div class="nums">`;
+ let pager=`<button id="pgPrev" ${page===0?'disabled':''}>◀ صفحه قبل</button><div class="nums">`;
  for(let p=0;p<pages;p++)pager+=`<button data-pg="${p}" class="${p===page?'active':''}">${FA_NUM(p+1)}</button>`;
- pager+=`</div><button id="pgNext" ${page>=pages-1?'disabled':''}>بعدی ▶</button><span id="pgLabel">صفحه ${FA_NUM(page+1)} از ${FA_NUM(pages)}</span>`;
+ pager+=`</div><button id="pgNext" ${page>=pages-1?'disabled':''}>صفحه بعد ▶</button><span id="pgLabel">صفحه ${FA_NUM(page+1)} از ${FA_NUM(pages)}</span>`;
  $('#pager').innerHTML=pager;
  const prev=$('#pgPrev'),next=$('#pgNext');
  if(prev)prev.onclick=()=>{page=Math.max(0,page-1);filtered.length>240?renderGrid('top'): (updatePager(),scrollGridToPage());};
@@ -347,7 +377,7 @@ $('#grid').addEventListener('scroll',()=>{
  const p=Math.floor(idx/pageSize());
  if(p!==page){page=p;updatePager();}
 },{passive:true});
-function openGrid(open){$('#gridWrap').classList.toggle('open',open);showUI();}
+function openGrid(open){if(open)openDrawer(false);$('#gridWrap').classList.toggle('open',open);showUI();}
 function openDrawer(open){
  $('#drawer').classList.toggle('open',open);
  $('#scrim').classList.toggle('on',open);
@@ -478,6 +508,24 @@ function typeDigit(d){
  const go=()=>{const c=channels.find(x=>x.num===+numBuf);o.style.display='none';numBuf='';if(c)play(c);};
  if(numBuf.length===3)go();else numT=setTimeout(go,1600);
 }
+let padBuf='',padT;
+function padShow(){$('#padDisp').textContent=padBuf?FA_NUM(padBuf):'—';
+ const c=channels.find(x=>x.num===+padBuf);
+ $('#padHint').textContent=!padBuf?'شماره کانال را بزن':c?displayName(c):'کانال '+FA_NUM(padBuf)+' نیست';}
+function padGo(){const c=channels.find(x=>x.num===+padBuf);
+ if(c){closePad();play(c);}else if(padBuf){$('#padHint').textContent='کانال '+FA_NUM(padBuf)+' نیست؛ شماره دیگری بزن';}}
+function closePad(){$('#numpad').classList.remove('open');padBuf='';clearTimeout(padT);padShow();}
+$('#btnNumPad').onclick=()=>{padBuf='';padShow();$('#numpad').classList.add('open');};
+$('#btnPadClose').onclick=closePad;
+$('#numpad').addEventListener('click',e=>{if(e.target.id==='numpad')closePad();});
+document.querySelectorAll('#numpad [data-k]').forEach(b=>b.onclick=()=>{
+ const k=b.dataset.k;clearTimeout(padT);
+ if(k==='clear')padBuf=padBuf.slice(0,-1);
+ else if(k==='go'){padGo();return;}
+ else padBuf=(padBuf+k).slice(-3);
+ padShow();
+ if(padBuf)padT=setTimeout(padGo,1600);
+});
 document.addEventListener('keydown',e=>{
  if(e.target.tagName==='INPUT'&&e.target.id==='search')return;
  const gridOpen=$('#gridWrap').classList.contains('open');
